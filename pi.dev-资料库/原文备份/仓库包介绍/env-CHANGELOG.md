@@ -1,0 +1,137 @@
+# Changelog
+
+## [Unreleased]
+
+### Fixed
+
+- A daemon that takes longer than 30 s to answer `hello` (a VM booting without KVM, say) no longer fails with `pi-env connection timed out`: the 30 s silence limit starts after `hello`, and only the 60 s start limit bounds the start ([#12648](https://github.com/earendil-works/pi/issues/12648)).
+- Kept terminals release the pseudo-terminal and input thread when the program exits, without losing replay. Closing the last terminal in a scope removes its empty runtime folder.
+
+## [1.10.0] - 2026-12-11
+
+### Breaking Changes
+
+- pi-env keeps its files where each platform expects them (`docs/paths.md`): the deployed daemon goes to the remote's Tools folder (`~/Library/Application Support/Pi/Tools` on macOS, `~/.local/share/pi/tools` on Linux and Android, `%LOCALAPPDATA%\Pi\Tools` on Windows) instead of `~/.pi/mobile/tools`, which is left as it is. `pi-env agent` keeps its enrollment, credentials, forwards and installed binary in its data directory (`~/Library/Application Support/Pi/Env`, `~/.local/share/pi/env`, `%LOCALAPPDATA%\Pi\Env`) and `agent.log` and `status.json` in its state directory (`~/Library/Logs/Pi/Env`, `~/.local/state/pi/env`, `%LOCALAPPDATA%\Pi\Logs\Env`) instead of `~/.pi/env`; `--state DIR` still keeps everything in one directory. A machine already enrolled in `~/.pi/env` keeps it, as if `--state ~/.pi/env` were given, unless it is enrolled in the new data directory too (that one wins); only machines enrolled anew use the new directories (`docs/agent.md`). `status` reports `dataDir` beside `stateDir`. On Linux and Android pi-env follows no `XDG_*` variable, so every shell, `ssh` command and service manager finds the same enrollment; one that would move its folders is named in a warning.
+
+### Added
+
+- `pi-env paths [--state DIR] [--json]` prints the agent's data and state directories and the Tools folder.
+- `piFoldersOn(platform, env, home)`, `envPathsOn(platform, env, home)` and `remoteToolsDir(remote)`: the family folders of Pi's tools per kind (config, data, state, cache) and pi-env's folders on any platform, and the Tools folder of a detected remote system. `RemotePlatform.dataHome` is the remote's `LOCALAPPDATA` (Windows) when it is an absolute path cmd.exe can take literally.
+
+### Changed
+
+- File search (`searchQuery`) ranks names starting with the query with names equal to it, shallower entries first and an equal name before a start at the same depth: `dev` finds `Development/` before a `DEV.md` five folders down.
+
+### Fixed
+
+- `detectPlatform` refuses a remote home that is not an absolute path, and starting a daemon on Windows through cmd.exe refuses a path with characters cmd.exe interprets.
+- Input written to a kept terminal right after `openTerminal` or `attachTerminal` returned could be dropped: the daemon reported the terminal before `ptyWrite` could reach it.
+
+## [1.9.1] - 2026-12-10
+
+### Added
+
+- `openFileSearch` on `RemoteExecutionEnv` and `LocalExecutionEnv`: a fuzzy search for files and directories below a directory through the daemon (`searchOpen`, `searchQuery`, feature `search`). The daemon walks the tree once in the background into a compact tree (about 40 bytes per entry), cheapest directories first (hidden ones count deeper, deferred ones such as `node_modules` are read only once a query names them), and ranks each query next to the files with nucleo; only the best matches cross the connection, with the characters the query matched (`marks`) for highlighting. A query naming a directory (`src/ma`) is answered below it.
+- Kept terminals (feature `keptPty`, Unix): `openTerminal`'s `keep: { scope, tag? }` runs the program under a holder process that outlives the connection and keeps the last 4 MiB of output; `attachTerminal` reattaches from an output offset, `listTerminals` and `closeTerminal` list and kill a scope's kept terminals, `RemoteTerminal.detach()` ends an attachment. `onData` gets each chunk's output offset. The daemon's `ptyAttach`, `ptyList` and `ptyClose` operations and `pty`'s `keep` (`docs/protocol.md`).
+
+## [1.9.0] - 2026-12-09
+
+### Breaking Changes
+
+- `Transport.close` returns `void | Promise<void>`: a transport whose close returns another value (such as `() => socket.end()`) needs a block body.
+
+### Added
+
+- `SshTarget.identityAgent`: the agent socket keys come from (`IdentityAgent`), such as an application's own `ssh-agent`; with `identityFile` naming the public key, only that agent key is offered.
+- `SshConnectOptions.binary` may be a function of the detected remote system, so an application carrying daemons of its own picks the remote's after detection.
+- `SshTarget.controlPath`: the socket of a master connection the application keeps; the connection runs over it (`ControlMaster=no`) and needs no credentials of its own, such as a password only the application's server holds.
+- `Connection.close()` returns a promise that resolves once a start in flight stopped and every transport the connection opened is gone: a daemon started by `command` has exited, and a transport whose `close` returns a promise has settled it.
+- `command` and `transport` get an `AbortSignal` that aborts when the connection closes; `sshConnection` passes it to detection and deployment, so closing stops their `ssh`. `detectPlatform` and `deployDaemon` take an optional `signal`.
+
+### Changed
+
+- `ssh` runs with every source of host-key trust besides the application's own known-hosts file turned off and no automatic pin updates (`KnownHostsCommand none`, `VerifyHostKeyDNS no`, `UpdateHostKeys no`), whatever the `ssh` configuration says; with `identityAgent`, authentication is public keys only (no GSSAPI, host-based, PKCS#11 or keyboard methods, no keys added to the agent).
+- `pi-env agent` reaches Radius with the hybrid post-quantum key exchange X25519MLKEM768 (rustls with aws-lc-rs), so recorded traffic stays safe if X25519 or P-256 is broken; a gateway without it falls back to a classical key exchange.
+
+### Fixed
+
+- Fixed an `ssh` run for detection or deployment rejecting at its timeout before the killed `ssh` exited; it now settles once `ssh` is gone.
+
+## [1.8.0] - 2026-12-03
+
+### Added
+
+- `RemoteExecutionEnv.flushDir` and the daemon's `fsyncdir` operation (feature `fsyncdir`): a directory's list of names flushed to disk, Durable's new `FileSystem.flushDir`. A daemon released before it reports `not_supported` ([#12683](https://github.com/earendil-works/pi/issues/12683)).
+- `pi-env agent`: the daemon as a Radius relay host. `pi-env install` enrolls the machine with Radius (an enrollment code on stdin, `PI_ENV_CODE` or the device flow) and installs a user service (systemd user unit, LaunchAgent, scheduled task or Termux:Boot); the agent then serves pi-env sessions and HTTP/WebSocket port forwards (private, or public for anyone with the link) to the owner through Radius, with no open port. `enroll`, `status` and `uninstall` manage it (`docs/agent.md`).
+- `Connection`'s `transport` option: a connection over any byte stream to a daemon (`Transport`, `TransportEvents`) instead of a command, such as a Radius client channel to a machine running `pi-env agent`.
+- `runDaemon`: runs a deployed daemon once over SSH with arguments and stdin (for one-shot commands such as `pi-env install`).
+
+### Fixed
+
+- Fixed shell commands on Windows remotes running only partly, with exit code 0, under Git Bash when longer than about 8 KB or made of newline-separated words without spaces; the daemon now passes them in the `PI_BASH_COMMAND` environment variable, as `NodeExecutionEnv` does ([#12704](https://github.com/earendil-works/pi/issues/12704))
+
+## [1.7.0] - 2026-11-27
+
+### Fixed
+
+- A terminal's background jobs no longer outlive it: when its shell exits, or the terminal is closed (`RemoteTerminal.close()`, a cancelled `pty`, a lost connection or the daemon's exit), every process of its session is killed on Linux, Android and macOS, not only the shell's process group (a shell with job control puts each background job, `sleep 60 &`, in a group of its own). Commands of `exec` and `process` are ended the same way. A program that left the session (`setsid`, a daemon) is not reached; a process id found for the session is checked again when it is signalled: held through a pidfd on Linux where `pidfd_open` works, else (macOS, Android, older kernels) checked right before the signal, which leaves a small window. A `pty` or `process` program's registration is its own: a later program that gets the same process id is never forgotten or signalled by the earlier one's late close or cleanup (`exec` commands still forget and kill by process id after they are reaped)
+
+## [1.6.1] - 2026-11-25
+
+### Fixed
+
+- Fixed `RemoteExecutionEnv` text line readers rescanning an incomplete line after every read, which made long lines take time quadratic in their length ([#12224](https://github.com/earendil-works/pi/issues/12224))
+
+## [1.6.0] - 2026-11-20
+
+### Fixed
+
+- `RemoteExecutionEnv.listDir()` leaves out an entry removed between enumeration and `lstat` instead of failing, like `NodeExecutionEnv.listDir()` and both directory readers. Names that are not valid UTF-8, which `lstat` also reports as missing, are now left out the same way instead of failing the listing, as the directory readers already did ([#11994](https://github.com/earendil-works/pi/issues/11994))
+- Fixed the end of a program's output going missing when the program exited while the link was backed up: the daemon stopped reading 100 ms after the exit even though the rest still sat in the pipe, so `exec` without an output window, `pty` and `process` could lose up to one pipe buffer (64 KiB on Linux). Reading now continues while the link holds output back
+
+## [1.5.2] - 2026-11-10
+
+## [1.5.1] - 2026-11-09
+
+### Added
+
+- The daemon's `process` operation runs a program with plain pipes for stdin, stdout and stderr, for programs that speak a protocol on stdin and stdout such as MCP servers: `processWrite` and `processCloseStdin` feed its stdin in arrival order, output arrives as raw bytes per stream, and cancelling, a lost connection or the program's own exit kills its process group (on Windows, its job object), so a wrapper such as `npx` that exits leaves nothing running. `hello` reports it in `features`. `openProcess()` returns a `RemoteProcess`; daemons released before it fail the open with `not_supported`. Unlike terminals, it works on Windows too.
+
+### Fixed
+
+- An aborted or timed-out request no longer waits for a remote host that does not answer: aborting while the connection starts rejects at once with `aborted`, a sent request settles as `aborted` if the daemon does not answer its cancel within a second, `RemoteExecutionEnv.exec` enforces its timeout locally as well, and file operations stop waiting for the connection when aborted. `ssh` gets `ConnectTimeout=15`, so a host that is down fails a start within 15 s.
+- On Windows, an `exec` command's output readers stop once the command has settled, also while a descendant keeps a pipe open without writing; they stayed blocked until it exited, because cancelling a blocked read did not reach the standard library's overlapped pipe I/O.
+
+## [1.5.0] - 2026-11-02
+
+### Breaking Changes
+
+- `RemoteWatcher` follows Durable's `FileWatcher`: `close(context)` is `stop(context)`, and its changes are tagged (`{ kind: "paths", paths }`, `{ kind: "overflow" }`, `{ kind: "failed", error }`). The daemon's `watch` protocol is unchanged. Migration: `await watcher.close(ctx)` becomes `await watcher.stop(ctx)`; test `change.kind` instead of `"overflow" in change` or `"error" in change`.
+
+### Fixed
+
+- `exec` and `pty` fail with `spawn_error` instead of hanging when the daemon cannot start a helper thread (for example at a cgroup task limit); the started command is killed and reaped ([#11433](https://github.com/earendil-works/pi/issues/11433)).
+- `Connection.close()` on Unix no longer leaves running commands behind: the daemon used to die from the client's `SIGTERM` before killing its process groups. It now kills them on `SIGTERM`, `SIGINT` or `SIGHUP` before exiting.
+
+## [1.4.0] - 2026-10-21
+
+## [1.3.0] - 2026-10-15
+
+## [1.2.0] - 2026-10-12
+
+### Added
+
+- The daemon's `listFiles` operation: a bounded, cancellable, gitignore-aware listing of a directory tree (files, directories and unfollowed symlinks); `hello` reports it in `features`, and older daemons answer `not_supported` without a request.
+- `RemoteExecutionEnv.listFiles` and `LocalExecutionEnv`, a local `ExecutionEnv` on a pi-env daemon connection with the same operations.
+- `nodePlatform(info)` maps the daemon's platform and architecture names to Node's.
+- Pseudo-terminals for interactive programs: the daemon's `pty`, `ptyWrite`, and `ptyResize` operations stream raw terminal output as events, write input in arrival order, send `SIGWINCH` on resize, and kill the process group on cancel or a lost connection. `openTerminal()` returns a `RemoteTerminal`, and `localDaemon()` starts the daemon for this machine. Unix only; Windows answers `ENOTSUP`.
+- `RemoteTerminal.foreground()` (daemon `ptyForeground`) reports the process group in front of a terminal when it is not the program's own, such as a job its shell runs, with the leader's name on macOS and Linux (`TerminalForeground`).
+
+## [1.1.0] - 2026-10-07
+
+## [1.0.4] - 2026-10-05
+
+### Added
+
+- Initial release of `@earendil-works/pi-env`: `RemoteExecutionEnv`, a Durable `ExecutionEnv` on another machine, and `Connection` to the `pi-env` daemon that runs there. Results match `NodeExecutionEnv` on that machine on Linux, macOS, Android and Windows. The daemon watches files natively (polling on Windows and network file systems), honors output windows so dropped command output is not transferred, and keeps control replies ahead of bulk output; watchers report `overflow` and resume after a lost connection.
+- SSH bootstrap: `connectSsh` detects the remote system, deploys the daemon this package ships for it (named by its SHA-256 and verified before every start), and connects; `sshConnection` does the same lazily at the first operation, so building an environment never needs the network without forwarding, shared connections or configured commands; `loginShell` starts it through the user's login shell, and Termux hosts get setup warnings. `scanHostKey`, `acceptHostKey` and `forgetHostKey` manage trusted host keys; a changed key is never accepted without removing the old one.

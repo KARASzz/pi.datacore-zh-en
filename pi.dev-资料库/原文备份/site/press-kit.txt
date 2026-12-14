@@ -1,7 +1,8 @@
+We've shipped Radius memberships. Radius extends your Pi. Read more here or join.
 Copy SVGDownload SVGPress Kit
-HomeDocumentationNewsPackagesModels
+DocumentationChangelogModelsPackagesRadius
 
-Home→Documentation→News→Packages→Models→
+Documentation→Changelog→Models→Packages→Radius→
 
 GitHubnpmDiscordX
 
@@ -84,7 +85,7 @@ Email contact for company and press inquiries.
 Email
 
 Earendil Inc. & Contributors
-Press Kit
+Press KitTermsPrivacy
 MIT License
 
 AutoLightDark
