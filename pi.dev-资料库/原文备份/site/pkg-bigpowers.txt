@@ -1,40 +1,38 @@
-Copy SVGDownload SVGPress Kit
-HomeDocumentationNewsPackagesModels
+We've shipped Pi Roam. Create anything, with anyone, anywhere.Read more or Get Roaming
 
-Home→Documentation→News→Packages→Models→
+CLIRoamDurable
+DownloadPackagesModelsChangelogDocsGitHub
 
-GitHubnpmDiscordX
+- CLI
 
-Earendil Inc.
+- Roam
 
+- Durable
+
+- Download
+
+- Packages
+
+- Models
+
+- Changelog
+
+- Docs
+
+- GitHub
+
+ Packages
 # bigpowers
 
-73 agent skills synthesizing 17 years of software engineering discipline into a prescriptive methodology for solo developers
-Packages
-## Package details
-skillprompt
+80 agent skills synthesizing 17 years of software engineering discipline into a prescriptive methodology for solo developers
+Third-party package: review its source before you install it
+View source
 
-Install bigpowers from npm and Pi will load the resources declared by the package manifest.
-
- npm repohome report
-
-$ pi install npm:bigpowersCopy
-PackagebigpowersVersion2.87.5PublishedAug 7, 2026Downloads28.6K/mo · 17.5K/wkAuthordanielvmLicenseMITTypesskill, promptSize10.6 MBDependencies2 dependencies · 0 peersPi manifest JSON{
- "skills": [
- "./.pi/skills"
- ],
- "prompts": [
- "./.pi/prompts"
- ]
-}
-
-## Security note
-
-Pi packages can execute code and influence agent behavior. Review the source before installing third-party packages.
-
-## README
+$ pi install npm:bigpowers
 
 # bigpowers — Best-in-Class Agentic Skills
+
+ 
 
 Agent skills synthesizing 17 years of software engineering discipline — from Clean Code to AI-native architecture — into a single, prescriptive methodology for solo developers.
 
@@ -50,58 +48,60 @@ This methodology publishes its own evidence — see the live receipts page.
 
 See it working: bigpowers-showcase — a real URL shortener (CLI + SQLite) built from scratch with the full spec trail committed from day one.
 
+## Build status
+
+Every gate (compliance, the deterministic golden suite, skill verify, story verify) runs in
+one pipeline; release and the Pages deploy start only after that pipeline succeeds on main.
+
+## Tech stack
+
+|Layer|What it uses|
+
+|Content|Markdown skills (skills/*/SKILL.md), YAML specs (specs/)|
+
+|Tooling|Bash scripts, Node.js 22, Python 3 (YAML/JSON tooling)|
+
+|Distribution|npm package, Agent Skills renders, MCP server|
+
+|CI/CD|GitHub Actions — gates → release → Pages, one pipeline|
+
 ## 🗺 How to Read This README
 
 This README is a guided path, not a wall of reference. Start where you are:
 
-|
-You want to…|
-Go to|
+|You want to…|Go to|
 
-|
-Try it in 30 seconds|
-Quick Start|
+|Try it in 30 seconds|Quick Start|
 
-|
-Understand what it actually does|
-Features and The v2.0.0 Lifecycle|
+|Understand what it actually does|Features and The v2.0.0 Lifecycle|
 
-|
-Learn the ideas behind it|
-Philosophical Stack|
+|Learn the ideas behind it|Philosophical Stack|
 
-|
-Look something up|
-Hierarchy of Truth and Project Structure|
+|Look something up|Hierarchy of Truth and Project Structure|
 
-|
-Wire it into pi or MCP|
-pi Support and MCP Server|
+|Wire it into pi or MCP|pi Support and MCP Server|
 
-|
-Contribute or hack on it|
-Development and Contributing|
+|Contribute or hack on it|Development and Contributing|
 
 After installing, ask your agent to run the using-bigpowers skill — it is the one-time bootstrap that explains the lifecycle and tells you which skill to call first for your situation.
 
 ## 🚀 Quick Start
 
 ### npm (recommended)
-
 # Global install (no lifecycle scripts — npm v10+ safe)
 npm install -g bigpowers@latest
-bigpowers setup # runs sync + install, links skills to your tools
+bigpowers setup # links the pre-rendered skills to your tools
 
 # Or one-shot with npx (always fetches the newest release)
 npx bigpowers@latest setup
 
-Both commands sync skill artifacts and link them to Claude Code, Gemini CLI, and Cursor (see Prerequisites).
+Both commands link the skills to Claude Code, Gemini CLI, and Cursor (see Prerequisites). The npm package ships every skill already rendered for each tool, so setup renders nothing on your machine. Only a git clone renders at setup time.
 
 Always pin @latest. With bigpowers already installed globally, a bare npx bigpowers setup reuses the stale global binary and npm update -g bigpowers doesn't reliably cross to the newest release. npm install -g bigpowers@latest and npx bigpowers@latest setup force a registry fetch every time.
 
 ### Interactive Installer
 
-The npx bigpowers setup command launches an interactive menu where you can:
+The npx bigpowers setup command launches an interactive menu where you can (needs a terminal — see Non-interactive for scripts and CI):
 
 - Choose install mode: Setup/Update or Uninstall
 
@@ -113,8 +113,9 @@ The npx bigpowers setup command launches an interactive menu where you can:
 
 Use arrow keys to navigate, space to select, and Enter to confirm.
 
-### From source (contributors)
+Screenshot from an earlier release; the current installer may differ.
 
+### From source (contributors)
 git clone https://github.com/danielvm-git/bigpowers.git && cd bigpowers
 npm install
 bash scripts/install.sh
@@ -127,8 +128,9 @@ bash scripts/install.sh
 
 - jq: (Highly Recommended) Used for robust configuration of tool settings.
 
-- AI Tools: One or more of:
+- Python 3: Not needed to install. Some skill scripts still use it until the Node port is done (see specs/SCRIPTS_LEAN_MAP_LATEST.md).
 
+- AI Tools: One or more of:
 - Claude Code
 
 - Gemini CLI
@@ -152,7 +154,6 @@ bash scripts/install.sh
 ## 🏗 The v2.0.0 Lifecycle
 
 Every project follows the orchestrate-project 6-phase model (full SOP: docs/WORKFLOW-SOP-v2.md):
-
 ONE TIME seed-conventions (CLAUDE.md, .claude/, .gemini/, agents/, skill sync)
  ↓
 ONCE/PROJECT orchestrate-project
@@ -185,142 +186,65 @@ next_skill signaling: each critical-path skill writes handoff.next_skill to stat
 
 bigpowers is not a flat list of influences. It is a chronological layer cake — each wave of thinking builds on and resolves tensions from the previous one. No layer replaces the last; each addresses a problem the prior one created.
 
-|
-Era|
-Source|
-Contribution|
-Tension Resolved|
+|Era|Source|Contribution|Tension Resolved|
 
-|
-2008|
-Uncle Bob (Clean Code)|
-SRP, Boy Scout Rule, F.I.R.S.T. tests, intention-revealing names|
-— (foundation)|
+|2008|Uncle Bob (Clean Code)|SRP, Boy Scout Rule, F.I.R.S.T. tests, intention-revealing names|— (foundation)|
 
-|
-2018|
-Ousterhout (A Philosophy of Software Design)|
-Deep modules, information hiding, define errors out of existence|
-Small functions alone create shallow modules with bloated interfaces|
+|2018|Ousterhout (A Philosophy of Software Design)|Deep modules, information hiding, define errors out of existence|Small functions alone create shallow modules with bloated interfaces|
 
-|
-2023–24|
-Karpathy, Superpowers, Pocock|
-Think-first planning, verb-noun skill architecture, zoom-out strategy|
-Raw LLMs have no discipline — they need orchestration, not raw prompting|
+|2023–24|Karpathy, Superpowers, Pocock|Think-first planning, verb-noun skill architecture, zoom-out strategy|Raw LLMs have no discipline — they need orchestration, not raw prompting|
 
-|
-2024|
-Wasowski (SDD), BCP|
-Specs as the human-agent interface; business complexity as a pre-build sizing unit|
-Agents drift without a verifiable spec — BDD Gherkin closes the loop|
+|2024|Wasowski (SDD), BCP|Specs as the human-agent interface; business complexity as a pre-build sizing unit|Agents drift without a verifiable spec — BDD Gherkin closes the loop|
 
-|
-2026|
-Akita (Clean Code for AI Agents)|
-Grep-ability, structured JSON logging, token economy, remediation hints in errors|
-Uncle Bob's rules were written for humans — agents need different code hygiene|
+|2026|Akita (Clean Code for AI Agents)|Grep-ability, structured JSON logging, token economy, remediation hints in errors|Uncle Bob's rules were written for humans — agents need different code hygiene|
 
-|
-Synthesis|
-BMAD + GSD (self-authored)|
-6-phase lifecycle, hard gates, 94% quality threshold, specs/state.yaml cockpit|
-All the above are principles; bigpowers turns them into an executable discipline|
+|Synthesis|BMAD + GSD (self-authored)|6-phase lifecycle, hard gates, 94% quality threshold, specs/state.yaml cockpit|All the above are principles; bigpowers turns them into an executable discipline|
 
 ### How to see the concatenation in action
 
 Each philosophical pillar has a corresponding Gherkin .feature file in specs/verifications/features/ that empirically proves compliance:
 
-|
-Pillar|
-Verification|
+|Pillar|Verification|
 
-|
-Classical Craftsmanship|
-cleancode.feature|
+|Classical Craftsmanship|cleancode.feature|
 
-|
-Complexity Management|
-pocock.feature|
+|Complexity Management|pocock.feature|
 
-|
-Behavioral Integrity|
-karpathy.feature|
+|Behavioral Integrity|karpathy.feature|
 
-|
-Spec-Driven Development|
-Implicit in SDD workflow|
+|Spec-Driven Development|Implicit in SDD workflow|
 
-|
-Agentic Standard|
-akita.feature|
+|Agentic Standard|akita.feature|
 
-|
-Project Conventions|
-conventions.feature|
+|Project Conventions|conventions.feature|
 
-|
-Original Baseline|
-superpowers.feature|
+|Original Baseline|superpowers.feature|
 
 Run npm run compliance to audit all features. Score < 94% = hard stop.
 
 ## 📖 Hierarchy of Truth
 
-|
-Level|
-Document|
-Responsibility|
+|Level|Document|Responsibility|
 
-|
-Vision|
-docs/PRINCIPLES.md|
-Philosophical foundations and evolution.|
+|Vision|docs/PRINCIPLES.md|Philosophical foundations and evolution.|
 
-|
-Context|
-specs/tech-architecture/TECH_STACK_LATEST.md|
-Tech stack, architecture, and domain notes.|
+|Context|specs/tech-architecture/TECH_STACK_LATEST.md|Tech stack, architecture, and domain notes.|
 
-|
-Scope|
-specs/product/SCOPE_LATEST.yaml|
-In-scope / out-of-scope and success criteria.|
+|Scope|specs/product/SCOPE_LATEST.yaml|In-scope / out-of-scope and success criteria.|
 
-|
-Vision|
-specs/product/VISION_LATEST.yaml|
-North star and initiative success criteria.|
+|Vision|specs/product/VISION_LATEST.yaml|North star and initiative success criteria.|
 
-|
-Decisions|
-specs/adr/|
-Architectural Decision Records (irreversible choices).|
+|Decisions|specs/adr/|Architectural Decision Records (irreversible choices).|
 
-|
-Roadmap|
-specs/release-plan.yaml + specs/epics/|
-WSJF-prioritized epics and stories with BCP baseline.|
+|Roadmap|specs/release-plan.yaml + specs/epics/|WSJF-prioritized epics and stories with BCP baseline.|
 
-|
-Current|
-specs/state.yaml|
-Session flow, active epic, handoff.next_skill, timestamps.|
+|Current|specs/state.yaml|Session flow, active epic, handoff.next_skill, timestamps.|
 
-|
-Metrics|
-specs/metrics/cycle-times.yaml|
-Per-story BCPs, cycle minutes, BCP/hr (v2.0.0).|
+|Metrics|specs/metrics/cycle-times.yaml|Per-story BCPs, cycle minutes, BCP/hr (v2.0.0).|
 
-|
-Index|
-SKILL-INDEX.md|
-Canonical list of all active skills (auto-generated).|
+|Index|SKILL-INDEX.md|Canonical list of all active skills (auto-generated).|
 
-|
-Style|
-CONVENTIONS.md|
-Coding, testing, and naming standards.|
+|Style|CONVENTIONS.md|Coding, testing, and naming standards.|
 
 ## 📁 Project Structure
 
@@ -343,7 +267,6 @@ Coding, testing, and naming standards.|
 bigpowers generates pi Agent Skills and prompt templates alongside Cursor and Gemini artifacts via sync-skills.sh.
 
 ### Install as a pi package
-
 # Clone and sync to generate pi artifacts
 cd bigpowers
 bash scripts/sync-skills.sh
@@ -353,6 +276,21 @@ pi install .
 
 # Or install as a pi npm package (once published with pi-package keyword)
 pi install npm:bigpowers
+
+### Provision a consumer project (bigpowers init)
+
+pi's package contract registers skills and prompts only — it has no resource
+type for arbitrary project files, and no lifecycle script runs on install. Skills
+reference the package's scripts/*.sh tooling project-relative (e.g.
+bash scripts/run-skill-verify.sh, verify gates like test -f scripts/... && test -d specs/bugs), so after installing the package, run one command per
+consumer project to provision what the skills expect:
+cd <your-project>
+npx bigpowers init # or: bigpowers init
+
+This symlinks <project>/scripts → the installed package's scripts/ tree and
+scaffolds specs/bugs/ + specs/verifications/. It refuses (never clobbers) a
+scripts/ you already own; bigpowers init --remove undoes it. The same step
+applies to npm i -g bigpowers / npx bigpowers setup consumers.
 
 What you get:
 
@@ -369,15 +307,12 @@ Skills are loaded on-demand via progressive disclosure: only descriptions are al
 bigpowers includes an MCP server (scripts/mcp-server.js) that exposes the skill catalog as callable MCP tools, so agents can discover and invoke skills dynamically instead of relying on a static system prompt. It is not active until you register it with your agent — see below.
 
 ### Start the server
-
 node scripts/mcp-server.js
 
 ### Add to Claude Code
-
 claude mcp add bigpowers node /path/to/bigpowers/scripts/mcp-server.js
 
 Or add manually to .claude/settings.json:
-
 {
  "mcpServers": {
  "bigpowers": {
@@ -389,75 +324,84 @@ Or add manually to .claude/settings.json:
 
 ### Available MCP tools
 
-|
-Tool|
-Description|
+|Tool|Description|
 
-|
-bigpowers_list_skills|
-List all skills with name, description, phase. Optional phase filter.|
+|bigpowers_list_skills|List all skills with name, description, phase. Optional phase filter.|
 
-|
-bigpowers_get_skill|
-Get full SKILL.md content for any skill by name.|
+|bigpowers_get_skill|Get full SKILL.md content for any skill by name.|
 
-|
-bigpowers_search_skills|
-Keyword/semantic search — returns ranked matches for a query.|
+|bigpowers_search_skills|Keyword/semantic search — returns ranked matches for a query.|
 
-|
-bigpowers_get_state|
-Get current specs/state.yaml (active flow, epic, step).|
+|bigpowers_get_state|Get current specs/state.yaml (active flow, epic, step).|
 
-|
-bigpowers_invoke_skill|
-Get skill instructions with optional context for agent invocation.|
+|bigpowers_invoke_skill|Get skill instructions with optional context for agent invocation.|
 
 ## 🔄 Maintenance (Update & Uninstall)
 
 ### Update
 
 npm install:
-
 bigpowers update # fetches bigpowers@latest (global installs), then re-syncs + refreshes symlinks
+
+bigpowers update never prompts. It fetches the newest release, then replays the run recorded in
+~/.bigpowers/install-state.json (or ./.bigpowers/install-state.json for a local install) — same
+scope, same tools. With nothing installed it prints Run: bigpowers setup and exits 1.
 
 bigpowers update now runs npm install -g bigpowers@latest for you when bigpowers is installed globally, so running it alone is enough to reach the newest release. Prefer to do it by hand? npm install -g bigpowers@latest && bigpowers update. (Avoid npm update -g bigpowers — it does not reliably cross to @latest.)
 
 git clone:
-
 git pull
 npm run sync
 bash scripts/install.sh
 
+pi package (installed via ~/.pi/agent/settings.json → packages):
+pi update --extensions # refresh installed pi packages, including bigpowers
+
 Install uses symlinks — re-running setup refreshes links without duplicating files.
+
+### Non-interactive (agents, CI, no TTY)
+bigpowers setup --yes --tools=claude,pi --scope=global
+bigpowers setup --help
+
+Without a TTY the installer never draws a menu. --yes accepts the resolved plan (flags → last
+recorded run → what is on disk); without --yes it exits 2 with the exact command to run. Earlier
+releases drew the first menu and exited 0 having installed nothing
+(BUG-2026-11-03-cli-nontty-silent-noop).
 
 ### Uninstall
 
 npm install:
-
 bash "$(npm root -g)/bigpowers/scripts/install.sh" --uninstall
 npm uninstall -g bigpowers
 
 git clone:
-
 bash scripts/install.sh --uninstall
 
 ### Reinstall
-
 npx bigpowers@latest setup
 # or, if installed globally:
 bigpowers update
 
 ## 🧪 Development
-
 git clone https://github.com/danielvm-git/bigpowers.git
 cd bigpowers
 npm install
 # Sync artifacts from SKILL.md sources
 npm run sync
 
-### Tests
+### Preflight
 
+One command runs every gate before you push — compliance, the deterministic golden
+suite, skill sync, and the strict traceability check:
+npm run compliance \
+ && bash scripts/run-verification-gates.sh \
+ && bash scripts/sync-skills.sh \
+ && bash scripts/trace-stories.sh --strict
+
+Preflight is the gate, not a suggestion: a red Preflight means forward work stops
+until it is green or the defect is logged (see CONVENTIONS.md § Always Green).
+
+### Tests
 # Run compliance verification against Gherkin features
 npm run compliance
 
@@ -505,15 +449,47 @@ This project is a synthesis of decades of software engineering thought. It would
 
 - AkitaOnRails for adapting classical clean code principles to the reality of the AI token economy.
 
+### Community Contributors
+
+bigpowers has been shaped by contributors who extended it in their own forks.
+See CONTRIBUTORS.md for the full list.
+
+- Kevin Oberlies (favilo) — Jujutsu VCS support across lifecycle skills + project-runtime.sh configurable settings library.
+
+- XcluEzy7 — OMP plugin extension (extensions/omp-hooks.ts): native skill discovery, unified skill tooling, and git-safety hooks for the oh-my-pi runtime.
+
 ## 📄 License
 
 This project is licensed under the MIT License - see the LICENSE file for details.
 
 “Simplicity is the ultimate sophistication, but integrity is the ultimate requirement.”
 
-Earendil Inc. & Contributors
-Press Kit
-MIT License
+20K
 
-AutoLightDark
-pi.dev domain graciously donated by exe.dev
+downloads / month
+
+4.8K
+
+this week
+
+Kind:Extension, Skill, Prompt templateVersion:2.103.3Published:6 hr. agoAuthor:danielvmLicense:MITSize:11.5 MBDependencies:8
+
+## Links
+
+- npmnpmjs.com
+
+- Repositorygithub.com
+
+- Homepagegithub.com
+
+- Issuesgithub.com
+
+- Report this packagegithub.com
+
+Pi CLIPi RoamPi DurableRadius
+DownloadPackagesModelsChangelogDocs
+Press kitTermsPrivacy
+
+Earendil Inc.
+
+pi.dev domain donated by exe.dev

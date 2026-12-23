@@ -1,429 +1,222 @@
-Copy SVGDownload SVGPress Kit
-HomeDocumentationNewsPackagesModels
+We've shipped Pi Roam. Create anything, with anyone, anywhere.Read more or Get Roaming
 
-Home→Documentation→News→Packages→Models→
+CLIRoamDurable
+DownloadPackagesModelsChangelogDocsGitHub
 
-GitHubnpmDiscordX
+- CLI
+
+- Roam
+
+- Durable
+
+- Download
+
+- Packages
+
+- Models
+
+- Changelog
+
+- Docs
+
+- GitHub
+
+# Packages to make Pi yours
+
+### Made by Earendil
+Official
+- 1@earendil-works/pi-voice2.6K/mo2,558 downloads last month
+Local speech-to-text for Pi
+
+- 2@earendil-works/pi-radius854/mo854 downloads last month
+Radius provider, web search, and API access for Pi
+
+### Most downloaded
+Last 30 days
+- 1billion-context2.8M/mo2,826,265 downloads last month
+A context-compression plugin — small context windows (a 100K context is enough), 5x fewer tokens, month-long single sessions (billions of tokens), and compression quality — for all agents: pi, OpenCode, Codex, Claude Code, and more. billion-context is all
+
+- 2pi-mcp-adapter2.8M/mo2,759,947 downloads last month
+MCP (Model Context Protocol) adapter extension for Pi coding agent
+
+- 3modern-web-guidance1.9M/mo1,873,239 downloads last month
+Keep your agent up to date on the latest web best practices.
+
+- 4pi-sleep-agent1.6M/mo1,596,336 downloads last month
+A reviewable sleep and dream cycle for Pi agent memory.
+
+- 5pi-subagents771.8K/mo771,769 downloads last month
+Pi extension for single-agent delegation and scripted multi-agent workflows
+
+### Rising
+Busiest week for their size
+- 1@howaboua/pi-cache-hit-predictor39.7K/wk39,664 downloads last week
+Predicts reusable prompt-cache prefixes when Pi switches model or reasoning lanes.
+
+- 2@piewf/pi-ext-roles39.5K/wk39,459 downloads last week
+Independent Pi role resolution options, contributions and native startup launcher
+
+- 3@howaboua/pi-unicode-charts39.7K/wk39,744 downloads last week
+Terminal-native Unicode charts for Pi Markdown
+
+- 4pi-extensible-workflows40.3K/wk40,348 downloads last week
+Deterministic multi-agent workflow orchestration and codemode scripts for Pi
+
+- 5@howaboua/pi-better-skills-tool42K/wk42,023 downloads last week
+Progressive skill discovery for Pi, Code Mode and Notebook Mode.
+
+## All packages
+
+6,070 packages
+
+Kind
+
+- All6,070
+
+- Extensions3,366
+
+- Skills355
+
+- Prompts53
+
+- Themes95
+
+- Other2,441
+
+Official only
+SortDownloads
+Downloads
+
+Last updated
+
+Name
+
+- billion-context
+2.8M/mo2,826,265 downloads last month
+A context-compression plugin — small context windows (a 100K context is enough), 5x fewer tokens, month-long single sessions (billions of tokens), and compression quality — for all agents: pi, OpenCode, Codex, Claude Code, and more. billion-context is all
+Packageranxiangleiv0.1.2192 wk. ago
+
+- pi-mcp-adapter
+2.8M/mo2,759,947 downloads last month
+MCP (Model Context Protocol) adapter extension for Pi coding agent
+Extensionnicopremev7.0.12 mo. ago
+
+- modern-web-guidance
+1.9M/mo1,873,239 downloads last month
+Keep your agent up to date on the latest web best practices.
+Packagepaulirishv1.0.5last wk.
+
+- pi-sleep-agent
+1.6M/mo1,596,336 downloads last month
+A reviewable sleep and dream cycle for Pi agent memory.
+Extensionaydinnyunusv0.8.314 days ago
+
+- pi-subagents
+771.8K/mo771,769 downloads last month
+Pi extension for single-agent delegation and scripted multi-agent workflows
+Extensionnicopremev0.91.02 days ago
+
+- pi-web-access
+727.5K/mo727,462 downloads last month
+Web search, URL fetching, GitHub repo cloning, PDF extraction, YouTube video understanding, and local video analysis for Pi coding agent. Supports OpenAI, Brave, Parallel, TinyFish, Searchinfinity, Querit, Tavily, Firecrawl, Crawl4AI, Jina, Kagi, Ollama,
+Extensionnicopremev0.49.06 days ago
+
+- context-mode
+361.5K/mo361,501 downloads last month
+Context window saver for 11 coding agents. Local and free: sandboxed code execution, FTS5 search, session continuity.
+Packagemksgluv2.2.2417 hr. ago
+
+- openwiki
+341.4K/mo341,350 downloads last month
+A CLI that uses a DeepAgents documentation agent to generate and maintain an OpenWiki for a codebase.
+Packagebasproulv0.11.03 days ago
+
+- pi-claude-bridge
+337.6K/mo337,587 downloads last month
+Pi extension that uses Claude Code (via Agent SDK) as a model provider.
+Extensionelidickinsonv0.13.419 hr. ago
+
+- @dietrichgebert/ponytail
+318.4K/mo318,367 downloads last month
+Lazy senior dev mode for AI agents. The best code is the code you never wrote.
+Skilldietrichgebertv5.4.02 wk. ago
+
+- pi-deltabox
+234.4K/mo234,411 downloads last month
+Pi extension: agent-native sandbox sessions with diff/commit/abort, powered by deltabox-lite
+Packagexeonliuv0.1.73 wk. ago
+
+- cc-safety-net
+229.9K/mo229,924 downloads last month
+A coding agent CLI hook - block destructive commands and secret file access
+Packagekenryuv2.10.3yesterday
+
+- @juicesharp/rpiv-ask-user-question
+225.9K/mo225,856 downloads last month
+Pi extension. A structured questionnaire the model can put to you when it would otherwise guess, with typed options instead of free-form replies.
+Extensionjuicesharpv2.16.04 wk. ago
+
+- glimpseui
+203.5K/mo203,482 downloads last month
+Native micro-UI for scripts and agents — cross-platform WebView windows with bidirectional JSON communication
+Prompt templatehazav0.8.17 mo. ago
+
+- pi-intercom
+196.6K/mo196,591 downloads last month
+No description.
+Packagenicopremev0.19.04 wk. ago
+
+- @tintinweb/pi-subagents
+183.4K/mo183,434 downloads last month
+Claude Code-like subagents and workflow orchestration for the pi coding agent — parallel execution, live widget, fleet view, custom agent types, mid-run steering, dynamic workflows, Claude Code compatibility, look and feel.
+Extensiontintinwebv0.27.0last wk.
+
+- pi-mcp-extension
+149K/mo148,954 downloads last month
+Full-featured, lightweight MCP extension for the Pi coding agent: stdio, SSE & Streamable HTTP transports, OAuth 2.1 (PKCE + DCR), lazy/eager lifecycles — minimal dependencies, zero bloat.
+Extensionirahardiantov1.16.219 hr. ago
+
+- @onkernel/browser-loop
+147.8K/mo147,790 downloads last month
+Browser tools for your agent: framework-neutral tool catalog, per-model compilation, Kernel-browser execution, and a pi binding + extension
+Extensionmasnwilliamsv0.12.14 mo. ago
+
+- pi-rtk-optimizer
+133.1K/mo133,062 downloads last month
+Pi extension that optimizes RTK command rewriting and tool output compaction for the coding agent.
+Extensionmasuriiv0.9.06 mo. ago
+
+- @juicesharp/rpiv-todo
+125.6K/mo125,632 downloads last month
+Pi extension. A todo list for the model, rendered as a live overlay that survives /reload and conversation compaction.
+Extensionjuicesharpv2.16.04 wk. ago
+
+- pi-background-tasks
+123.3K/mo123,321 downloads last month
+Pi extension for durable background shell tasks, read-only delegated agents, local attested Pi runs, and fixed-purpose Fusion workflows through child Pi processes.
+Extensionismailsaleekhv2.8.016 hr. ago
+
+- pi-advisor-flow
+121.6K/mo121,649 downloads last month
+Advanced Executor/Advisor flow for Pi and OMP, fully configurable and extendable.
+Extensionphilipbrembeckv0.19.03 days ago
+
+- pi-lens
+115.1K/mo115,057 downloads last month
+Real-time code feedback for pi — LSP, linters, formatters, type-checking, structural analysis & booboo
+Extensionapmantzav4.7.04 days ago
+
+- @plannotator/pi-extension
+108K/mo108,034 downloads last month
+Plannotator Pi extension - interactive plan review with annotations, annotate agent messages, and review code/PRs
+Packagebacknotpropv0.29.5217 hr. ago
+
+More packages
+
+Pi CLIPi RoamPi DurableRadius
+DownloadPackagesModelsChangelogDocs
+Press kitTermsPrivacy
 
 Earendil Inc.
 
-# Package Catalog
-
-Extensions, skills, prompt templates, and themes published to npm. Install with pi install npm:<package>. See the package docs for details.
-
-## Recently published
-@picassio/pi-agent-browser-nativepi extension that exposes agent-browser as a native tool for browser automation21m ago@ganziliang/zhizh-pi-plugin-setupInteractive installer for the team's Pi Agent extensions and MCP packages30m ago@zeldrisho/pi-git-workflowPi extension that prunes refs, safely cleans merged local branches, and gates force deletion35m ago@zeldrisho/pi-web-fetchPi extension for secure, bounded public web page fetching and Markdown extraction36m ago@groeponline/pi-missionsPersistent mission orchestration for Pi: durable plans, task queues, evidence trails, SQLite state, resumable execution, and handoffs across agent sessions.52m agopi-web-uiWeb chat interface for the pi coding agent, powered by the pi SDK (@earendil-works/pi-coding-agent) — one-command run, Docker/systemd/launchd deployable54m ago@saccolabs/pi-claude-cliPi coding agent extension that routes LLM calls through the Claude Code CLI1h ago@qcts33/pi-herdr-subagentsSubagents for pi running in herdr1h ago
-
-## All packages
-1-50 / 5397
-Filter packages by name, description, or authorFilter by package typeAll typesextensionskillthemepromptSort packagesMost downloadsRecently publishedA-ZSearchReset
-
-### pi-mcp-adapter
-
-MCP (Model Context Protocol) adapter extension for Pi coding agent
-nicopreme628.2K/mo1d ago
-extension
- npm repo report
-$ pi install npm:pi-mcp-adapterCopy
-
-### pi-web-access
-
-Web search, URL fetching, GitHub repo cloning, PDF extraction, YouTube video understanding, and local video analysis for Pi coding agent. Supports OpenAI, Brave, Parallel, TinyFish, Search1API, Searchinfinity, Querit, Tavily, Firecrawl, Jina, SERPdive, Ka
-nicopreme384K/mo2d ago
-extension
- npm repo report
-$ pi install npm:pi-web-accessCopy
-
-### pi-subagents
-
-Pi extension for single-agent delegation and scripted multi-agent workflows
-nicopreme340.9K/mo23h ago
-package
- npm repo report
-$ pi install npm:pi-subagentsCopy
-
-### @companion-ai/feynman
-
-Research-first CLI agent built on Pi and alphaXiv
-advaitpaliwal252.8K/mo1d ago
-package
- npm repo report
-$ pi install npm:@companion-ai/feynmanCopy
-
-### @juicesharp/rpiv-ask-user-question
-
-Pi extension. A structured questionnaire the model can put to you when it would otherwise guess, with typed options instead of free-form replies.
-juicesharp109.8K/mo3d ago
-extension
- npm repo report
-$ pi install npm:@juicesharp/rpiv-ask-user-questionCopy
-
-### pi-background-tasks
-
-Pi extension for durable background shell tasks, read-only delegated agents, local attested Pi runs, and fixed-purpose Fusion workflows through child Pi processes.
-ismailsaleekh107.1K/mo14d ago
-extension
- npm repo report
-$ pi install npm:pi-background-tasksCopy
-
-### @juicesharp/rpiv-todo
-
-Pi extension. A todo list for the model, rendered as a live overlay that survives /reload and conversation compaction.
-juicesharp92.9K/mo3d ago
-extension
- npm repo report
-$ pi install npm:@juicesharp/rpiv-todoCopy
-
-### context-mode
-
-MCP plugin that saves 98% of your context window. Works with Claude Code, Gemini CLI, VS Code Copilot, OpenCode, and Codex CLI. Sandboxed code execution, FTS5 knowledge base, and intent-driven search.
-mksglu81.7K/mo1mo ago
-package
- npm repo report
-$ pi install npm:context-modeCopy
-
-### pi-lens
-
-Real-time code feedback for pi — LSP, linters, formatters, type-checking, structural analysis & booboo
-apmantza58K/mo3d ago
-extension
- npm repo report
-$ pi install npm:pi-lensCopy
-
-### @plannotator/pi-extension
-
-Plannotator Pi extension - interactive plan review with annotations, annotate agent messages, and review code/PRs
-backnotprop50.9K/mo5h ago
-package
- npm repo report
-$ pi install npm:@plannotator/pi-extensionCopy
-
-### @dietrichgebert/ponytail
-
-Lazy senior dev mode for AI agents. The best code is the code you never wrote.
-dietrichgebert49.2K/mo20d ago
-skill
- npm repo report
-$ pi install npm:@dietrichgebert/ponytailCopy
-
-### @narumitw/pi-goal
-
-Pi extension for autonomous single-objective /goal completion.
-narumitw49K/mo1d ago
-extension
- npm repo report
-$ pi install npm:@narumitw/pi-goalCopy
-
-### @tintinweb/pi-subagents
-
-A pi extension that brings Claude Code-like sub-agents and workflow orchestration to pi — parallel execution, live widget, fleet view, custom agent types, mid-run steering, dynamic workflows, Claude Code compatibility, look and feel.
-tintinweb46.8K/mo16h ago
-extension
- npm repo report
-$ pi install npm:@tintinweb/pi-subagentsCopy
-
-### pi-simplify
-
-A Pi extension that reviews recently changed code for clarity, consistency, and maintainability.
-mdevy41K/mo1mo ago
-extension
- npm repo report
-$ pi install npm:pi-simplifyCopy
-
-### @remnic/plugin-pi
-
-Remnic memory extension for Pi Coding Agent
-joshuaswarren38.6K/mo1d ago
-package
- npm repo report
-$ pi install npm:@remnic/plugin-piCopy
-
-### pi-memory
-
-Pi coding agent extension for memory with qmd-powered semantic search across daily logs, long-term memory, and scratchpad
-jayzeng35.7K/mo16d ago
-package
- npm repo report
-$ pi install npm:pi-memoryCopy
-
-### @ff-labs/pi-fff
-
-pi extension: FFF-powered fuzzy file and content search
-dmtr.kovalenko33.6K/mo11d ago
-extension
- npm repo report
-$ pi install npm:@ff-labs/pi-fffCopy
-
-### @trim21/personal-pi-extensions
-
-Custom pi coding-agent extensions: bwrap sandbox, workspace guard, opencode edit, and more
-trim2132.7K/mo9h ago
-package
- npm repo report
-$ pi install npm:@trim21/personal-pi-extensionsCopy
-
-### pi-hermes-memory
-
-🧠 Persistent memory + 🔍 session search + 🛡️ secret scanning for Pi. Token-aware policy-only memory by default, SQLite FTS5 search, auto-consolidation, procedural skills. 732 tests. Ported from Hermes agent.
-chandra44732.4K/mo10d ago
-extensionskill
- npm repo report
-$ pi install npm:pi-hermes-memoryCopy
-
-### @quintinshaw/pi-dynamic-workflows
-
-Claude-Code-style dynamic workflows for Pi — fan a task out across 100s of subagents with real model routing, token/cost accounting, resume, git-worktree isolation, an interactive /workflows TUI, and a real /deep-research.
-quintinshaw32.3K/mo21h ago
-package
- npm repo report
-$ pi install npm:@quintinshaw/pi-dynamic-workflowsCopy
-
-### confluence-cli
-
-A command-line interface for Atlassian Confluence with page creation and editing capabilities
-pchuri31.5K/mo5h ago
-package
- npm repo report
-$ pi install npm:confluence-cliCopy
-
-### @tangle-network/tcloud-agent
-
-Agent run-loop primitive over Tangle sandbox transports — runs an AgentProfile against a brief with criterion gates, budget caps, and streaming events. Includes TangleToolProvider for Pi tool integration.
-vutuanlinh2k231.2K/mo1mo ago
-package
- npm repo report
-$ pi install npm:@tangle-network/tcloud-agentCopy
-
-### pi-goal-x
-
-Goal mode extension for pi: durable long-running objectives, five model tools, structured tasks, independent completion audit, Sisyphus mode, auto-continue, and a status overlay.
-tmonk31K/mo2d ago
-extension
- npm repo report
-$ pi install npm:pi-goal-xCopy
-
-### @raindrop-ai/pi-agent
-
-Raindrop observability for Pi Agent — automatic tracing via subscriber or pi-coding-agent extension
-rsd-raindrop30.3K/mo27d ago
-package
- npm repo report
-$ pi install npm:@raindrop-ai/pi-agentCopy
-
-### pi-intercom
-
-<p> <img src="banner.png" alt="pi-intercom" width="1100"> </p>
-nicopreme29.3K/mo5d ago
-package
- npm report
-$ pi install npm:pi-intercomCopy
-
-### pi-powerline-footer
-
-Powerline-style status bar extension for pi coding agent
-nicopreme28.8K/mo2d ago
-extension
- npm repo report
-$ pi install npm:pi-powerline-footerCopy
-
-### bigpowers
-
-73 agent skills synthesizing 17 years of software engineering discipline into a prescriptive methodology for solo developers
-danielvm28.6K/mo20d ago
-skill
- npm repo report
-$ pi install npm:bigpowersCopy
-
-### @gotgenes/pi-permission-system
-
-Permission enforcement extension for the Pi coding agent.
-gotgenes28.4K/mo11h ago
-extension
- npm repo report
-$ pi install npm:@gotgenes/pi-permission-systemCopy
-
-### @narumitw/pi-plan-mode
-
-Pi extension that adds a Codex-like read-only /plan collaboration mode.
-narumitw28.4K/mo23h ago
-extension
- npm repo report
-$ pi install npm:@narumitw/pi-plan-modeCopy
-
-### @braintrust/pi-extension
-
-Braintrust extension for pi. Includes automatic tracing for pi sessions, turns, LLM calls, and tool executions to Braintrust.
-braintrust28K/mo15d ago
-package
- npm repo report
-$ pi install npm:@braintrust/pi-extensionCopy
-
-### pi-goal-list-loop-audit
-
-Mission control for autonomous pi: interview-drafted goals, an audited task queue, and forever-loops (metric, spec, project-audit) that run for hours. A detached extension-less auditor process re-verifies every completion with raw evidence without holding
-dracond26K/mo1d ago
-extension
- npm repo report
-$ pi install npm:pi-goal-list-loop-auditCopy
-
-### @reddb-io/red-skills-dev
-
-reddb.io dev plugin - engineering skills for code agents (autonomous /afk loop, /go dispatch, triage, tdd, diagnose, graph-aware codebase understanding, ...)
-fforattini26K/mo2d ago
-package
- npm repo report
-$ pi install npm:@reddb-io/red-skills-devCopy
-
-### @reddb-io/red-skills-memory
-
-reddb.io memory plugin - governed operational memory for code agents that lives on top of dev. Supports markdown notes, RedDB graph memory, zero-token governed recall, context packs, claim checks, readiness, optional lifecycle hooks, MCP/HTTP read surface
-fforattini25.6K/mo2d ago
-package
- npm repo report
-$ pi install npm:@reddb-io/red-skills-memoryCopy
-
-### @reddb-io/red-skills-internal
-
-reddb.io internal plugin - maintainer-only skills for operating the red-skills repository.
-fforattini25.1K/mo2d ago
-package
- npm repo report
-$ pi install npm:@reddb-io/red-skills-internalCopy
-
-### pi-fabric
-
-A programmable tool and agent runtime for Pi
-monotykamary25.1K/mo10h ago
-extension
- npm repo report
-$ pi install npm:pi-fabricCopy
-
-### @reddb-io/red-skills-brain
-
-reddb.io brain plugin - project-local RedDB knowledge repository for freeform captures and graph connections.
-fforattini25K/mo2d ago
-package
- npm repo report
-$ pi install npm:@reddb-io/red-skills-brainCopy
-
-### @7n/rules
-
-CLI еталонних правил і skills (префікс n-): синк у репозиторій, дельта-lint, конформність
-vitaliytv24.2K/mo14h ago
-package
- npm repo report
-$ pi install npm:@7n/rulesCopy
-
-### @nitra/cursor
-
-CLI для завантаження cursor-правил (префікс n-) у локальний репозиторій
-vitaliytv23K/mo1mo ago
-package
- npm repo report
-$ pi install npm:@nitra/cursorCopy
-
-### @narumitw/pi-btw
-
-Pi extension that adds a /btw side-question command.
-narumitw20.5K/mo1d ago
-extension
- npm repo report
-$ pi install npm:@narumitw/pi-btwCopy
-
-### @agimon-ai/log-sink-mcp
-
-Log sink MCP server with HTTP ingestion and AI analysis
-agiflow-ai19.6K/mo2d ago
-package
- npm report
-$ pi install npm:@agimon-ai/log-sink-mcpCopy
-
-### @llblab/pi-telegram
-
-Telegram runtime adapter for Pi
-llblab19.5K/mo1d ago
-extension
- npm repo report
-$ pi install npm:@llblab/pi-telegramCopy
-
-### pi-hashline-edit-pro
-
-Hash-anchored read/replace/insert/grep tools for pi-coding-agent. Every line gets a unique 3-char hash (A-Za-z0-9) that stays stable across edits; stale or ambiguous anchors are rejected, never fuzzy-matched. Undo persists across restarts.
-yugimob19.4K/mo19h ago
-extension
- npm repo report
-$ pi install npm:pi-hashline-edit-proCopy
-
-### pi-web-ui
-
-Web chat interface for the pi coding agent, powered by the pi SDK (@earendil-works/pi-coding-agent) — one-command run, Docker/systemd/launchd deployable
-xingshuyin19.1K/mo54m ago
-package
- npm repo report
-$ pi install npm:pi-web-uiCopy
-
-### cc-safety-net
-
-A coding agent CLI hook - block destructive commands and secret file access
-kenryu18.8K/mo2d ago
-package
- npm repo report
-$ pi install npm:cc-safety-netCopy
-
-### @juicesharp/rpiv-voice
-
-Pi extension. Voice dictation via /voice — local on-device STT with sherpa-onnx Whisper (base multilingual int8), microphone capture via decibri.
-juicesharp18.5K/mo3d ago
-extension
- npm repo report
-$ pi install npm:@juicesharp/rpiv-voiceCopy
-
-### @mjasnikovs/pi-task
-
-Deterministic task planning and spec-orchestration for local models — crash-safe /task pipelines with verify/enforce gates, a real-time remote web view, and web/docs/fetch/worker subagent tools.
-mjasnikovs17.5K/mo10h ago
-extension
- npm repo report
-$ pi install npm:@mjasnikovs/pi-taskCopy
-
-### @howaboua/pi-codex-conversion
-
-Codex-oriented tool and prompt adapter for pi coding agent
-howaboua17.5K/mo2d ago
-extension
- npm repo report
-$ pi install npm:@howaboua/pi-codex-conversionCopy
-
-### @narumitw/pi-usage
-
-Pi extension that shows current-account usage for Codex, Kimi For Coding, GitHub Copilot, OpenRouter, OpenCode Zen, Z.AI, and xAI OAuth subscriptions.
-narumitw17.2K/mo13h ago
-extension
- npm repo report
-$ pi install npm:@narumitw/pi-usageCopy
-
-### pi-prompt-template-model
-
-Prompt template model selector extension for pi coding agent
-nicopreme17.1K/mo4d ago
-extensionprompt
- npm repo report
-$ pi install npm:pi-prompt-template-modelCopy
-
-### @akagilnc/pi-workflow-roles
-
-Soul-bound workflow roles for Pi
-akagilnc16.9K/mo1h ago
-package
- npm repo report
-$ pi install npm:@akagilnc/pi-workflow-rolesCopy
-
-← Previous123…108
-Next →
-
-Earendil Inc. & Contributors
-Press Kit
-MIT License
-
-AutoLightDark
-pi.dev domain graciously donated by exe.dev
+pi.dev domain donated by exe.dev
