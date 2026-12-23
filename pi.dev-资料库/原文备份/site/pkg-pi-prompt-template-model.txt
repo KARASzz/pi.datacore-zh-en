@@ -1,43 +1,38 @@
-Copy SVGDownload SVGPress Kit
-HomeDocumentationNewsPackagesModels
+We've shipped Pi Roam. Create anything, with anyone, anywhere.Read more or Get Roaming
 
-Home→Documentation→News→Packages→Models→
+CLIRoamDurable
+DownloadPackagesModelsChangelogDocsGitHub
 
-GitHubnpmDiscordX
+- CLI
 
-Earendil Inc.
+- Roam
 
+- Durable
+
+- Download
+
+- Packages
+
+- Models
+
+- Changelog
+
+- Docs
+
+- GitHub
+
+ Packages
 # pi-prompt-template-model
 
 Prompt template model selector extension for pi coding agent
-Packages
-## Package details
-extensionskill
+Third-party package: review its source before you install it
+View source
 
-Install pi-prompt-template-model from npm and Pi will load the resources declared by the package manifest.
-
- npm repohome report
-
-$ pi install npm:pi-prompt-template-modelCopy
-Packagepi-prompt-template-modelVersion0.12.1PublishedAug 23, 2026Downloads17.1K/mo · 6,835/wkAuthornicopremeLicenseMITTypesextension, skillSize1.5 MBDependencies1 dependency · 5 peersPi manifest JSON{
- "extensions": [
- "./index.ts"
- ],
- "skills": [
- "./skills"
- ]
-}
-
-## Security note
-
-Pi packages can execute code and influence agent behavior. Review the source before installing third-party packages.
-
-## README
+$ pi install npm:pi-prompt-template-model
 
 # Prompt Template Model Extension
 
 Adds model, skill, and thinking frontmatter to pi prompt templates. Define slash commands that switch to the right model, set a thinking level, inject skill context, and auto-restore your session when done.
-
 /debug-python my code crashes
  → switches to Sonnet, loads tmux skill, agent responds
  → restores your previous model when finished
@@ -49,13 +44,11 @@ Each prompt template becomes a self-contained agent mode. /quick-debug spins up 
 No more manually switching models, no hoping the agent picks up on the right skill. You define the configuration once, and the slash command handles the rest.
 
 ## Installation
-
 pi install npm:pi-prompt-template-model
 
 Restart pi to load the extension.
 
 For delegated subagent execution (subagent and inheritContext frontmatter), install pi-subagents separately:
-
 pi install npm:pi-subagents
 
 pi-subagents is optional — everything else works without it. Using subagent: true without it installed fails fast with a clear error.
@@ -63,7 +56,6 @@ pi-subagents is optional — everything else works without it. Using subagent: t
 ## Quick Start
 
 Add model and optionally skill to any prompt template:
-
 ---
 description: Debug Python in tmux REPL
 model: claude-sonnet-4-20250514
@@ -95,139 +87,65 @@ All fields are optional. Templates that don't use any extension features (no mod
 
 ### Core Fields
 
-|
-Field|
-Default|
-What it does|
+|Field|Default|What it does|
 
-|
-model|
-current session model|
-Which model to use. Accepts a single model, a provider/model-id pair, or a comma-separated fallback list (see Model Format). Ignored when chain is set.|
+|model|current session model|Which model to use. Accepts a single model, a provider/model-id pair, or a comma-separated fallback list (see Model Format). Ignored when chain is set.|
 
-|
-skill|
-—|
-Loads one or more skills. Accepts one name, comma-separated names, or a YAML array; each entry may use the optional skill: prefix. Inline runs inject the full content before the agent turn, while delegated runs bind resolved name/path metadata to the outbound request. See Skill Resolution.|
+|skill|—|Loads one or more skills. Accepts one name, comma-separated names, or a YAML array; each entry may use the optional skill: prefix. Inline runs inject the full content before the agent turn, while delegated runs bind resolved name/path metadata to the outbound request. See Skill Resolution.|
 
-|
-thinking|
-—|
-Thinking level for the model: off, minimal, low, medium, high, xhigh, or max.|
+|thinking|—|Thinking level for the model: off, minimal, low, medium, high, xhigh, or max.|
 
-|
-description|
-—|
-Short text shown next to the command in autocomplete.|
+|description|—|Short text shown next to the command in autocomplete.|
 
-|
-chain|
-—|
-Declares a reusable pipeline of templates (step -> step). When set, the body is ignored. See Chain Templates.|
+|chain|—|Declares a reusable pipeline of templates (step -> step). When set, the body is ignored. See Chain Templates.|
 
-|
-chainContext|
-—|
-Chain templates only. Set to summary so delegated steps receive a compact summary of what previous steps did. Steps with inheritContext: true are excluded. See Chain context for delegated steps.|
+|chainContext|—|Chain templates only. Set to summary so delegated steps receive a compact summary of what previous steps did. Steps with inheritContext: true are excluded. See Chain context for delegated steps.|
 
 ### Execution Control
 
-|
-Field|
-Default|
-What it does|
+|Field|Default|What it does|
 
-|
-restore|
-true|
-After the command finishes, switch back to whatever model and thinking level were active before. Set false to stay on the new model.|
+|restore|true|After the command finishes, switch back to whatever model and thinking level were active before. Set false to stay on the new model.|
 
-|
-loop|
-—|
-Run this template multiple times by default (1–999, true, or unlimited). CLI --loop overrides this. See Loop Execution.|
+|loop|—|Run this template multiple times by default (1–999, true, or unlimited). CLI --loop overrides this. See Loop Execution.|
 
-|
-rotate|
-false|
-When true and looping, cycle through models in the model list instead of using fallback semantics. Thinking levels can also be comma-separated to pair with each model.|
+|rotate|false|When true and looping, cycle through models in the model list instead of using fallback semantics. Thinking levels can also be comma-separated to pair with each model.|
 
-|
-fresh|
-false|
-When looping, collapse the conversation between iterations to a brief summary instead of carrying the full context forward. Saves tokens on long loops.|
+|fresh|false|When looping, collapse the conversation between iterations to a brief summary instead of carrying the full context forward. Saves tokens on long loops.|
 
-|
-converge|
-true|
-When looping, stop early if an iteration makes no file changes. Set false to always run every iteration.|
+|converge|true|When looping, stop early if an iteration makes no file changes. Set false to always run every iteration.|
 
-|
-boomerang|
-false|
-After a non-chain prompt finishes, collapse its execution context back to the branch point with a brief summary. Works with loops, including fresh loop summaries. Useful for review prompts like /double-check.|
+|boomerang|false|After a non-chain prompt finishes, collapse its execution context back to the branch point with a brief summary. Works with loops, including fresh loop summaries. Useful for review prompts like /double-check.|
 
-|
-worktree|
-false|
-When true, parallel delegated work runs in separate git worktrees. Valid on chain templates with parallel() steps, on delegated prompts with parallel: N, and on compare templates via bestOfN.worktree.|
+|worktree|false|When true, parallel delegated work runs in separate git worktrees. Valid on chain templates with parallel() steps, on delegated prompts with parallel: N, and on compare templates via bestOfN.worktree.|
 
 ### Delegation
 
-|
-Field|
-Default|
-What it does|
+|Field|Default|What it does|
 
-|
-subagent|
-—|
-Delegate execution to a subagent instead of running in the current session. true uses the default delegate agent; a string value like reviewer targets that specific agent. Requires pi-subagents.|
+|subagent|—|Delegate execution to a subagent instead of running in the current session. true uses the default delegate agent; a string value like reviewer targets that specific agent. Requires pi-subagents.|
 
-|
-inheritContext|
-false|
-Only meaningful with subagent. When true, the subagent receives a fork of the current conversation context instead of starting fresh.|
+|inheritContext|false|Only meaningful with subagent. When true, the subagent receives a fork of the current conversation context instead of starting fresh.|
 
-|
-parallel|
-—|
-Delegated prompts only. Repeats the same subagent in parallel N times. Each copy gets a slot header like [Parallel subagent 2/3] prepended to the task. Must be an integer greater than or equal to 2.|
+|parallel|—|Delegated prompts only. Repeats the same subagent in parallel N times. Each copy gets a slot header like [Parallel subagent 2/3] prepended to the task. Must be an integer greater than or equal to 2.|
 
-|
-bestOfN|
-—|
-Compare templates only. Nested compare authoring block with workers, reviewers, optional finalApplier, and optional worktree. Top-level compare fields are not supported in templates.|
+|bestOfN|—|Compare templates only. Nested compare authoring block with workers, reviewers, optional finalApplier, and optional worktree. Top-level compare fields are not supported in templates.|
 
-|
-bestOfN.workers|
-—|
-Ordered worker lineup used for the worker phase. Each slot object supports optional agent/subagent, optional model, optional task, optional taskSuffix, optional cwd, and optional count. If both agent and subagent are omitted, the default agent is delegate.|
+|bestOfN.workers|—|Ordered worker lineup used for the worker phase. Each slot object supports optional agent/subagent, optional model, optional task, optional taskSuffix, optional cwd, and optional count. If both agent and subagent are omitted, the default agent is delegate.|
 
-|
-bestOfN.reviewers|
-—|
-Ordered reviewer lineup used after worker aggregation. Slot shape matches workers. If both agent and subagent are omitted, the default agent is reviewer.|
+|bestOfN.reviewers|—|Ordered reviewer lineup used after worker aggregation. Slot shape matches workers. If both agent and subagent are omitted, the default agent is reviewer.|
 
-|
-bestOfN.finalApplier|
-—|
-Optional single-slot final apply phase that edits the real branch after reviewers. Supports optional agent/subagent, optional model, optional task, and optional taskSuffix. If both agent and subagent are omitted, the default agent is delegate. count and cwd are not supported. Requires bestOfN.worktree: true at runtime.|
+|bestOfN.finalApplier|—|Optional single-slot final apply phase that edits the real branch after reviewers. Supports optional agent/subagent, optional model, optional task, and optional taskSuffix. If both agent and subagent are omitted, the default agent is delegate. count and cwd are not supported. Requires bestOfN.worktree: true at runtime.|
 
-|
-cwd|
-—|
-Working directory for delegated subagent subprocesses. Must be an absolute path (~/... is expanded). Valid with subagent, on chain templates as the default cwd for delegated steps, and on compare prompts as the default repo cwd. Worker/reviewer slots can also set their own cwd inside bestOfN.workers / bestOfN.reviewers.|
+|cwd|—|Working directory for delegated subagent subprocesses. Must be an absolute path (~/... is expanded). Valid with subagent, on chain templates as the default cwd for delegated steps, and on compare prompts as the default repo cwd. Worker/reviewer slots can also set their own cwd inside bestOfN.workers / bestOfN.reviewers.|
 
 ## Model Format
-
 model: claude-sonnet-4-20250514 # bare model ID — auto-selects provider
 model: anthropic/claude-sonnet-4-20250514 # explicit provider/model
 
 Bare model IDs resolve through a provider priority list: openai-codex → anthropic → github-copilot → openrouter. The first provider with valid auth wins.
 
 For explicit control:
-
 model: anthropic/claude-opus-4-5 # Direct Anthropic API
 model: openai-codex/gpt-5.2 # Via Codex subscription (OAuth)
 model: github-copilot/claude-opus-4-5 # Via Copilot subscription
@@ -237,13 +155,11 @@ model: openai/gpt-5.2 # Direct OpenAI API
 ### Model Fallback
 
 Comma-separated lists try each model in order:
-
 model: claude-haiku-4-5, claude-sonnet-4-20250514
 
 Haiku is tried first. If it can't be found or has no API key, Sonnet is used instead. If the session is already on one of the listed models, that one is kept without switching. When every candidate fails, you get a single error listing what was tried.
 
 You can mix bare IDs and explicit provider specs:
-
 model: anthropic/claude-haiku-4-5, openrouter/claude-haiku-4-5, claude-sonnet-4-20250514
 
 ## Skills
@@ -251,7 +167,6 @@ model: anthropic/claude-haiku-4-5, openrouter/claude-haiku-4-5, claude-sonnet-4-
 Normally, pi lists available skills in the system prompt, the agent reads your task, decides which skill it needs, and loads it with the read tool. That's an extra round-trip, and the agent might not pick the right one.
 
 The skill field bypasses all of that:
-
 ---
 description: Browser testing mode
 model: claude-sonnet-4-20250514
@@ -264,7 +179,6 @@ For inline runs, every skill is resolved first and its full content is injected 
 ### Skill Resolution
 
 The skill field accepts one name, comma-separated names, or a YAML array. Entries are trimmed, empty entries are dropped, duplicates keep their first position, and each entry may use a skill: prefix:
-
 skill: tmux
 skill: tmux, skill:browser
 skill:
@@ -286,7 +200,6 @@ Resolution order:
 ## Inline Model Conditionals
 
 Prompt bodies can include sections that only render for specific models:
-
 ---
 description: Cross-model code review
 model: claude-haiku-4-5, claude-sonnet-4-20250514
@@ -302,7 +215,6 @@ Do a deeper pass and call out subtle risks.
 Conditionals evaluate against whichever model actually runs — after fallback resolution for multi-model templates, or against the session model when model is omitted.
 
 The is attribute supports exact model IDs, provider/model-id pairs, provider wildcards like anthropic/*, and comma-separated combinations:
-
 <if-model is="anthropic/*">Anthropic-specific instructions</if-model>
 <if-model is="openai/gpt-5.2, anthropic/*">Either OpenAI or Anthropic</if-model>
 
@@ -312,25 +224,15 @@ The is attribute supports exact model IDs, provider/model-id pairs, provider wil
 
 Prompt bodies support placeholders that expand to the arguments passed after the command name:
 
-|
-Placeholder|
-Expands to|
+|Placeholder|Expands to|
 
-|
-$1, $2, ...|
-The Nth argument (1-indexed)|
+|$1, $2, ...|The Nth argument (1-indexed)|
 
-|
-$@ or @$ or $ARGUMENTS|
-All arguments joined with spaces|
+|$@ or @$ or $ARGUMENTS|All arguments joined with spaces|
 
-|
-${@:N}|
-All arguments from position N onward|
+|${@:N}|All arguments from position N onward|
 
-|
-${@:N:L}|
-L arguments starting from position N|
+|${@:N:L}|L arguments starting from position N|
 
 ---
 model: claude-sonnet-4-20250514
@@ -342,7 +244,6 @@ Analyze $1 focusing on $2. Additional context: ${@:3}
 ## Delegated Subagent Execution
 
 Instead of running a prompt in the current session, you can hand it off to a subagent:
-
 ---
 model: anthropic/claude-sonnet-4-20250514
 subagent: true
@@ -350,7 +251,6 @@ subagent: true
 Review and simplify this code: $@
 
 subagent: true delegates to the default delegate agent. To target a specific agent:
-
 ---
 model: anthropic/claude-sonnet-4-20250514
 subagent: reviewer
@@ -361,7 +261,6 @@ Audit this diff for correctness and edge cases: $@
 inheritContext: true forks the current conversation so the subagent has full context. Without it, the subagent starts fresh. Declared skills are resolved against the delegated cwd and sent as skill names on the delegation request; their bodies are never prepended to delegated task text.
 
 To force a subagent into a specific working directory, add cwd:
-
 ---
 model: claude-sonnet-4-20250514
 subagent: browser-screenshoter
@@ -372,7 +271,6 @@ Use url in the prompt to take screenshot: $@
 The subagent process runs with /tmp/screenshots as its working directory. Paths must be absolute (~/... is expanded). The directory is validated at execution time.
 
 To fan the same delegated prompt out to multiple copies in parallel, add parallel: N:
-
 ---
 model: anthropic/claude-sonnet-4-20250514
 subagent: simplifier
@@ -419,7 +317,6 @@ This repo ships one example compare prompt under examples/:
 - Smoke test: /best-of-n smoke test.
 
 Install it manually from this repo checkout (or from the installed package directory):
-
 PTM_DIR=/path/to/pi-prompt-template-model
 mkdir -p ~/.pi/agent/prompts
 cp "$PTM_DIR/examples/best-of-n.md" ~/.pi/agent/prompts/best-of-n.md
@@ -439,14 +336,12 @@ Compare prompt templates are authored under bestOfN:. Top-level workers, reviewe
 Worker/reviewer lineups are fully configurable from bestOfN frontmatter or runtime overrides, so there is no fixed three-model worker assumption. If a compare prompt omits bestOfN.workers, it falls back to one delegate worker using the current/main model. If it omits bestOfN.reviewers, it falls back to one reviewer slot. bestOfN.finalApplier is optional, and compare runs reject an effective final applier unless bestOfN.worktree: true is set.
 
 For same-model best-of-N, use count: N on one worker slot:
-
 bestOfN:
  workers:
  - model: openai-codex/gpt-5.4:low
  count: 4
 
 You can also mix models and give each slot its own count:
-
 bestOfN:
  workers:
  - model: openai-codex/gpt-5.4:low
@@ -456,7 +351,6 @@ bestOfN:
  - model: anthropic/claude-sonnet-4-20250514:high
 
 Reviewer slots support the same lineup shape, and bestOfN.finalApplier is one optional single-slot final apply step:
-
 bestOfN:
  reviewers:
  - model: openai-codex/gpt-5.4:low
@@ -498,7 +392,6 @@ V1 scope is intentionally narrow: deterministic execution only works on single p
 You can write deterministic steps as top-level shorthand or nested under deterministic:. Both are equivalent. Use shorthand for brevity, nested when you want everything grouped under one key.
 
 Top-level shorthand — put run, script, handoff, timeout, cwd, env, and nonInteractive directly in frontmatter:
-
 ---
 run: git push origin HEAD:main
 handoff: on-failure
@@ -507,7 +400,6 @@ timeout: 30000
 If the push failed, explain why and suggest the next step.
 
 You can also use script: as shorthand:
-
 ---
 script: ./scripts/ship.sh
 handoff: always
@@ -516,7 +408,6 @@ timeout: 15000
 Summarize the script result.
 
 Nested form — group everything under deterministic::
-
 ---
 model: claude-sonnet-4-20250514
 deterministic:
@@ -531,7 +422,6 @@ deterministic:
 Summarize the script result and call out anything risky.
 
 Structured command form — when you need explicit args instead of a single shell string, use deterministic.run.command with args:
-
 ---
 model: claude-sonnet-4-20250514
 deterministic:
@@ -577,7 +467,6 @@ Relative script paths resolve from the prompt file's directory first, then fall 
 ### Environment and non-interactive mode
 
 You can provide explicit environment variables and control the runner's non-interactive guardrails:
-
 ---
 deterministic:
  run: ./deploy.sh
@@ -597,19 +486,16 @@ Large stdout/stderr streams are capped before they are stored in the conversatio
 ## Loop Execution
 
 Run a template multiple times with --loop:
-
 /deslop --loop 5
 /deslop --loop=5
 /deslop --loop # unlimited — runs until convergence or cap (999)
 
 You can also set a default in frontmatter. CLI --loop always overrides:
-
 ---
 loop: 5
 ---
 
 Use loop: unlimited (or loop: true) for open-ended loops that run until convergence, user interrupt, or the safety cap of 999 iterations:
-
 ---
 loop: unlimited
 converge: false
@@ -632,7 +518,6 @@ Model, thinking level, and skill are maintained throughout. If restore: true (th
 ## Model Rotation
 
 rotate: true turns a comma-separated model list from a fallback chain into a cycling list. Each loop iteration uses the next model in the list, wrapping around:
-
 ---
 model: claude-opus-4-6, gpt-5.4, gpt-5.3-codex
 thinking: high, max, off
@@ -645,7 +530,6 @@ Review and fix issues in this codebase.
 Iteration 1 runs Opus + high, iteration 2 runs GPT-5.4 + max, iteration 3 runs Codex + off, then wraps back to Opus. The status bar shows which model is active: loop 2/9 · gpt-5.4 max.
 
 This is especially useful for ralph-style loops where different models catch different things. The subagent examples below require pi-subagents. A single-model ralph loop that delegates with fresh context each iteration:
-
 ---
 model: claude-sonnet-4-20250514
 subagent: true
@@ -656,7 +540,6 @@ fresh: true
 Simplify this code: $@
 
 Add rotate and multiple models to cycle different perspectives on each pass:
-
 ---
 model: claude-opus-4-6, gpt-5.4, gpt-5.3-codex
 thinking: max, high, high
@@ -682,11 +565,9 @@ Without loop, rotate has no effect and comma-separated model keeps normal fallba
 ## Chaining Templates
 
 /chain-prompts runs multiple templates in sequence. Each step uses its own model, skill, and thinking level, while conversation context flows between them:
-
 /chain-prompts analyze-code -> fix-plan -> summarize -- src/main.ts
 
 This runs analyze-code, then fix-plan (which sees the analysis), then summarize. The -- separator marks shared args — everything after it is passed to each step as $@, unless a step has its own inline args:
-
 /chain-prompts analyze-code "error handling" -> fix-plan -> summarize -- src/main.ts
 
 Step 1 gets "error handling" as its args. Steps 2 and 3 fall back to the shared "src/main.ts".
@@ -696,7 +577,6 @@ The chain captures your model and thinking level before starting and restores th
 ### Chain Templates
 
 For reusable pipelines, put the chain in frontmatter:
-
 ---
 description: Review then clean up
 chain: double-check --loop 2 -> deslop --loop 2
@@ -705,7 +585,6 @@ chain: double-check --loop 2 -> deslop --loop 2
 This registers the file's name as a command that runs double-check twice, then deslop twice. Per-step --loop N repeats that step before moving to the next, with per-step convergence (stops early if no changes, unless the step's template has converge: false).
 
 Chain declarations also support parallel groups with parallel(...):
-
 ---
 chain: parallel(scan-frontend, scan-backend) -> consolidate
 ---
@@ -713,7 +592,6 @@ chain: parallel(scan-frontend, scan-backend) -> consolidate
 Each entry inside parallel(...) runs as a delegated subagent task concurrently. Parallel entries can include per-step args (for example parallel(scan-frontend, scan-backend "auth")), but per-step --loop is not supported inside parallel groups. Nested parallel(...) is rejected. Parallel entries must be delegated templates (subagent: ... or runtime --subagent override). All entries in the same parallel group must resolve to the same inheritContext mode. Mixed cwd values are allowed normally, but when worktree: true is enabled they must all resolve to the same cwd.
 
 Add worktree: true (or --worktree at runtime) so each parallel subagent runs in its own git worktree, avoiding file conflicts when agents edit concurrently:
-
 ---
 chain: parallel(scan-frontend, scan-backend) -> consolidate
 worktree: true
@@ -724,7 +602,6 @@ worktree requires a chain with at least one parallel() step. The flag is passed 
 Steps with a model field use their own model. Steps without one inherit a snapshot of whatever model was active when the chain started — not the previous step's model. This keeps behavior deterministic regardless of what earlier steps do.
 
 Chain templates support loop, fresh, converge, restore, worktree, and cwd in their frontmatter for controlling the overall execution:
-
 ---
 chain: analyze -> fix
 loop: 3
@@ -741,7 +618,6 @@ When a chain template sets cwd, it becomes the default delegated subprocess work
 Delegated chain steps start fresh — they don't see what earlier steps did. Chain context prepends a compact summary of previous steps to each delegated task so later steps can build on earlier work.
 
 Enable it chain-wide with chainContext: summary in frontmatter or --chain-context on the CLI:
-
 ---
 chain: analyze -> fix
 chainContext: summary
@@ -750,7 +626,6 @@ chainContext: summary
 /chain-prompts analyze -> fix --chain-context
 
 To enable it for a single step, attach --with-context to that step name:
-
 /chain-prompts analyze -> reviewer --with-context -> summarize
 
 Here only reviewer receives the summary of analyze. The summarize step does not.
@@ -760,12 +635,10 @@ Steps using inheritContext: true already fork the full parent conversation and s
 ### Parallel and looping from the CLI
 
 Parallel groups work in /chain-prompts too:
-
 /chain-prompts parallel(scan-fe, scan-be) -> review
 /chain-prompts parallel(scan-fe, scan-be) -> review --worktree
 
 Looping applies to the entire chain:
-
 /chain-prompts analyze -> fix --loop 3
 /chain-prompts analyze -> fix --loop 3 --fresh
 /chain-prompts analyze -> fix --loop 3 --no-converge
@@ -782,11 +655,9 @@ The event channel fails closed for prompt types that cannot guarantee bounded co
 ## Agent Tool
 
 The agent can invoke prompt templates itself via a run-prompt tool. It's off by default:
-
 /prompt-tool on
 
 Once enabled, the agent sees run-prompt in its tool list:
-
 run-prompt({ command: "deslop --loop 5 --fresh" })
 run-prompt({ command: "chain-prompts analyze -> fix --chain-context" })
 run-prompt({ command: "chain-prompts analyze -> fix --loop 3" })
@@ -795,7 +666,6 @@ run-prompt({ command: "deslop --subagent" })
 The tool queues the command for execution after the agent's current turn ends. All loop, chain, and convergence features work the same as slash commands.
 
 You can add guidance to steer when the agent reaches for it:
-
 /prompt-tool on Use run-prompt for iterative code improvement tasks
 /prompt-tool guidance Use sparingly, only for multi-pass refinement
 /prompt-tool guidance clear
@@ -807,7 +677,6 @@ Config persists across sessions in ~/.pi/agent/prompt-template-model.json.
 ## Autocomplete
 
 Commands show their configuration in the autocomplete description:
-
 /debug-python Debug Python session [sonnet +tmux] (user)
 /deep-analysis Deep code analysis [sonnet high] (user)
 /save-progress Save progress doc [haiku|sonnet] (user)
@@ -816,7 +685,6 @@ Commands show their configuration in the autocomplete description:
 ## Subdirectories
 
 Organize prompts in subdirectories for namespacing:
-
 ~/.pi/agent/prompts/
 ├── quick.md → /quick (user)
 ├── debug-python.md → /debug-python (user)
@@ -829,7 +697,6 @@ The subdirectory shows as the source label in autocomplete. Command names are ba
 ## Print Mode
 
 These commands work in pi -p too:
-
 pi -p "/debug-python my code crashes on line 42"
 
 The model switches, skill is injected, the agent responds, and output goes to stdout. Useful for scripting or piping.
@@ -837,7 +704,6 @@ The model switches, skill is injected, the agent responds, and output goes to st
 ## Examples
 
 Thinking levels — max thinking for thorny analysis:
-
 ---
 description: Deep code analysis with extended thinking
 model: claude-sonnet-4-20250514
@@ -846,7 +712,6 @@ thinking: max
 Analyze this code thoroughly, considering edge cases and potential issues: $@
 
 Sticky mode switch — switch models for the rest of the session:
-
 ---
 description: Switch to Haiku for this session
 model: claude-haiku-4-5
@@ -855,7 +720,6 @@ restore: false
 Switched to Haiku. How can I help?
 
 Cross-provider fallback — try the same model on different providers:
-
 ---
 description: Quick analysis
 model: anthropic/claude-haiku-4-5, openrouter/claude-haiku-4-5
@@ -874,9 +738,32 @@ $@
 
 - run-prompt must be explicitly enabled with /prompt-tool on.
 
-Earendil Inc. & Contributors
-Press Kit
-MIT License
+14.8K
 
-AutoLightDark
-pi.dev domain graciously donated by exe.dev
+downloads / month
+
+2.8K
+
+this week
+
+Kind:Extension, SkillVersion:0.12.3Published:3 mo. agoAuthor:nicopremeLicense:MITSize:1.5 MBDependencies:1 · 5 peer
+
+## Links
+
+- npmnpmjs.com
+
+- Repositorygithub.com
+
+- Homepagegithub.com
+
+- Issuesgithub.com
+
+- Report this packagegithub.com
+
+Pi CLIPi RoamPi DurableRadius
+DownloadPackagesModelsChangelogDocs
+Press kitTermsPrivacy
+
+Earendil Inc.
+
+pi.dev domain donated by exe.dev

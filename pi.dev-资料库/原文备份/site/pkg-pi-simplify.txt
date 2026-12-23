@@ -1,60 +1,54 @@
-Copy SVGDownload SVGPress Kit
-HomeDocumentationNewsPackagesModels
+We've shipped Pi Roam. Create anything, with anyone, anywhere.Read more or Get Roaming
 
-Home→Documentation→News→Packages→Models→
+CLIRoamDurable
+DownloadPackagesModelsChangelogDocsGitHub
 
-GitHubnpmDiscordX
+- CLI
 
-Earendil Inc.
+- Roam
 
+- Durable
+
+- Download
+
+- Packages
+
+- Models
+
+- Changelog
+
+- Docs
+
+- GitHub
+
+ Packages
 # pi-simplify
 
 A Pi extension that reviews recently changed code for clarity, consistency, and maintainability.
-Packages
-## Package details
-extension
+Third-party package: review its source before you install it
+View source
 
-Install pi-simplify from npm and Pi will load the resources declared by the package manifest.
-
- npm repohome report
-
-$ pi install npm:pi-simplifyCopy
-Packagepi-simplifyVersion0.2.3PublishedJul 17, 2026Downloads41K/mo · 12.8K/wkAuthormdevyLicenseMITTypesextensionSize27.7 KBDependencies0 dependencies · 4 peersPi manifest JSON{
- "extensions": [
- "dist/index.js"
- ]
-}
-
-## Security note
-
-Pi packages can execute code and influence agent behavior. Review the source before installing third-party packages.
-
-## README
+$ pi install npm:pi-simplify
 
 # pi-simplify
 
 A Pi extension that reviews recently changed code for clarity, consistency, and maintainability improvements.
 
 ## Installation
-
 pi install npm:pi-simplify
 
 ## Usage
 
 ### Review all uncommitted changes
-
 /simplify
 
 ### Review only staged changes
-
 /simplify --staged
 
 ### Review specific files
-
 /simplify src/foo.ts src/bar.ts
 
 ### Diff against a specific branch
-
 /simplify --ref=main
 
 ## What it does
@@ -75,9 +69,32 @@ The agent may read surrounding code for context, but edits stay within the chang
 
 MIT
 
-Earendil Inc. & Contributors
-Press Kit
-MIT License
+87.6K
 
-AutoLightDark
-pi.dev domain graciously donated by exe.dev
+downloads / month
+
+38.6K
+
+this week
+
+Kind:ExtensionVersion:0.2.3Published:5 mo. agoAuthor:mdevyLicense:MITSize:27.7 KBDependencies:0 · 4 peer
+
+## Links
+
+- npmnpmjs.com
+
+- Repositorygithub.com
+
+- Homepagegithub.com
+
+- Issuesgithub.com
+
+- Report this packagegithub.com
+
+Pi CLIPi RoamPi DurableRadius
+DownloadPackagesModelsChangelogDocs
+Press kitTermsPrivacy
+
+Earendil Inc.
+
+pi.dev domain donated by exe.dev

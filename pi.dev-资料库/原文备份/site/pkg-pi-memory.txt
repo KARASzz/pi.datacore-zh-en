@@ -1,35 +1,34 @@
-Copy SVGDownload SVGPress Kit
-HomeDocumentationNewsPackagesModels
+We've shipped Pi Roam. Create anything, with anyone, anywhere.Read more or Get Roaming
 
-Home→Documentation→News→Packages→Models→
+CLIRoamDurable
+DownloadPackagesModelsChangelogDocsGitHub
 
-GitHubnpmDiscordX
+- CLI
 
-Earendil Inc.
+- Roam
 
+- Durable
+
+- Download
+
+- Packages
+
+- Models
+
+- Changelog
+
+- Docs
+
+- GitHub
+
+ Packages
 # pi-memory
 
 Pi coding agent extension for memory with qmd-powered semantic search across daily logs, long-term memory, and scratchpad
-Packages
-## Package details
-extension
+Third-party package: review its source before you install it
+View source
 
-Install pi-memory from npm and Pi will load the resources declared by the package manifest.
-
- npm repohome report
-
-$ pi install npm:pi-memoryCopy
-Packagepi-memoryVersion0.4.2PublishedAug 11, 2026Downloads35.7K/mo · 9,007/wkAuthorjayzengLicenseMITTypesextensionSize104.5 KBDependencies0 dependencies · 2 peersPi manifest JSON{
- "extensions": [
- "./index.ts"
- ]
-}
-
-## Security note
-
-Pi packages can execute code and influence agent behavior. Review the source before installing third-party packages.
-
-## README
+$ pi install npm:pi-memory
 
 # pi-memory
 
@@ -40,7 +39,6 @@ Thanks to https://github.com/skyfallsin/pi-mem for inspiration.
 Your coding agent forgets everything between sessions. pi-memory gives it a memory: durable facts and decisions, a running daily log, and a scratchpad of things to come back to — all as plain markdown files you can read, edit, and commit. With optional qmd it also gets keyword, semantic, and hybrid search across everything it has ever remembered.
 
 ## What it feels like
-
 # Session 1
 you ▸ I always use pnpm in this repo, never npm. Remember that.
 pi ▸ Got it — saved to long-term memory. (writes MEMORY.md)
@@ -51,13 +49,11 @@ pi ▸ pnpm add -D prettier
  (recalled your package-manager preference from memory — no reminder needed)
 
 Everything lives in ~/.pi/agent/memory/ as markdown, so you can also just cat it:
-
 $ cat ~/.pi/agent/memory/MEMORY.md
 <!-- 2026-06-07 10:12:03 [a1b2c3d4] -->
 #preference [[package-manager]] Always use pnpm in this repo, never npm.
 
 ## Installation
-
 # Install from npm (recommended)
 pi install npm:pi-memory
 
@@ -71,7 +67,6 @@ Search is opt-in below.
 ### Optional: enable search with qmd
 
 memory_search (and selective injection) need qmd. Either install method works:
-
 npm install -g @tobilu/qmd # no Bun required
 bun install -g https://github.com/tobi/qmd # ensure ~/.bun/bin is on PATH
 
@@ -84,7 +79,6 @@ automatically (qmd embed runs in the background at session start and after
 writes). The very first embed downloads the embedding model, so semantic search
 may take a minute to come online on a fresh install. To set the collection up
 by hand:
-
 qmd collection add ~/.pi/agent/memory --name pi-memory
 qmd context add /daily "Daily append-only work logs organized by date" -c pi-memory
 qmd context add / "Curated long-term memory: decisions, preferences, facts, lessons" -c pi-memory
@@ -94,68 +88,35 @@ Without qmd, the core tools still work fully — only memory_search and selectiv
 
 ## Tools
 
-|
-Tool|
-Description|
+|Tool|Description|
 
-|
-memory_write|
-Write to MEMORY.md (long-term) or daily log|
+|memory_write|Write to MEMORY.md (long-term) or daily log|
 
-|
-memory_forget|
-Delete matching entries and create a durable recovery record|
+|memory_forget|Delete matching entries and create a durable recovery record|
 
-|
-memory_restore|
-Restore a deletion using the recovery ID returned by memory_forget|
+|memory_restore|Restore a deletion using the recovery ID returned by memory_forget|
 
-|
-memory_read|
-Read any memory file or list daily logs|
+|memory_read|Read any memory file or list daily logs|
 
-|
-scratchpad|
-Add/done/undo/clear/list checklist items|
+|scratchpad|Add/done/undo/clear/list checklist items|
 
-|
-memory_search|
-Search across all memory files (requires qmd)|
+|memory_search|Search across all memory files (requires qmd)|
 
-|
-memory_status|
-Health check: where files live, qmd/collection/embeddings state, active config|
+|memory_status|Health check: where files live, qmd/collection/embeddings state, active config|
 
 ### memory_search modes
 
-|
-Mode|
-Speed|
-Method|
-Best for|
+|Mode|Speed|Method|Best for|
 
-|
-keyword|
-~30ms|
-BM25|
-Specific terms, dates, names, #tags, [[links]]|
+|keyword|~30ms|BM25|Specific terms, dates, names, #tags, [[links]]|
 
-|
-semantic|
-~2s|
-Vector search|
-Related concepts, different wording|
+|semantic|~2s|Vector search|Related concepts, different wording|
 
-|
-deep|
-~10s|
-Hybrid + reranking|
-When other modes miss|
+|deep|~10s|Hybrid + reranking|When other modes miss|
 
 If the first search doesn't find what you need, try rephrasing or switching modes.
 
 ## File layout
-
 ~/.pi/agent/memory/
  MEMORY.md # Curated long-term memory
  SCRATCHPAD.md # Checklist of things to fix/remember
@@ -209,7 +170,6 @@ The search has a 3-second timeout and fails silently. In the default stable mode
 ### Tags and links
 
 Use #tags and [[wiki-links]] in memory content to improve searchability:
-
 #decision [[database-choice]] Chose PostgreSQL for all backend services.
 #preference [[editor]] User prefers Neovim with LazyVim config.
 #lesson [[api-versioning]] URL prefix versioning (/v1/) avoids CDN cache issues.
@@ -219,7 +179,6 @@ These are content conventions, not enforced metadata. qmd's full-text indexing m
 ### Session handoff
 
 When the context window compacts, the extension automatically captures a handoff entry in today's daily log:
-
 <!-- HANDOFF 2026-02-15 14:30:00 [a1b2c3d4] -->
 ## Session Handoff
 **Open scratchpad items:**
@@ -248,107 +207,45 @@ This ensures in-progress context survives compaction and is visible in the next 
 
 ### Configuration
 
-|
-Variable|
-Values|
-Default|
-Description|
+|Variable|Values|Default|Description|
 
-|
-PI_MEMORY_DIR|
-path|
-~/.pi/agent/memory|
-Override the memory storage directory|
+|PI_MEMORY_DIR|path|~/.pi/agent/memory|Override the memory storage directory|
 
-|
-PI_MEMORY_SNAPSHOT|
-stable, per-turn|
-stable|
-stable snapshots memory at checkpoints for KV cache stability; per-turn rebuilds every turn (legacy behavior)|
+|PI_MEMORY_SNAPSHOT|stable, per-turn|stable|stable snapshots memory at checkpoints for KV cache stability; per-turn rebuilds every turn (legacy behavior)|
 
-|
-PI_MEMORY_QMD_UPDATE|
-background, manual, off|
-background|
-Controls automatic qmd update + qmd embed after writes|
+|PI_MEMORY_QMD_UPDATE|background, manual, off|background|Controls automatic qmd update + qmd embed after writes|
 
-|
-PI_MEMORY_QMD_SEARCH_TIMEOUT_MS|
-positive integer (milliseconds)|
-60000|
-Sets the timeout for explicit memory_search qmd queries|
+|PI_MEMORY_QMD_SEARCH_TIMEOUT_MS|positive integer (milliseconds)|60000|Sets the timeout for explicit memory_search qmd queries|
 
-|
-PI_MEMORY_NO_SEARCH|
-1|
-unset|
-Disable selective injection in per-turn mode (no effect in stable mode)|
+|PI_MEMORY_NO_SEARCH|1|unset|Disable selective injection in per-turn mode (no effect in stable mode)|
 
-|
-PI_MEMORY_SUMMARIZE_TRANSITIONS|
-1, true, yes, on|
-unset|
-Also write exit summaries during lifecycle transitions (/reload, /new, /resume, /fork). By default these transitions skip summaries for speed.|
+|PI_MEMORY_SUMMARIZE_TRANSITIONS|1, true, yes, on|unset|Also write exit summaries during lifecycle transitions (/reload, /new, /resume, /fork). By default these transitions skip summaries for speed.|
 
-|
-PI_MEMORY_EXIT_SUMMARY|
-0, off, false, no to disable|
-unset (enabled)|
-Disable the exit summary on real quit (Ctrl+D, /quit, session end). Quitting then does no LLM call and no qmd update, so it is instant; explicit memory_write during sessions is unaffected.|
+|PI_MEMORY_EXIT_SUMMARY|0, off, false, no to disable|unset (enabled)|Disable the exit summary on real quit (Ctrl+D, /quit, session end). Quitting then does no LLM call and no qmd update, so it is instant; explicit memory_write during sessions is unaffected.|
 
-|
-PI_MEMORY_EXIT_SUMMARY_MODEL|
-provider/model-id|
-unset (session model)|
-Model used to write the exit summary, e.g. a cheaper/faster one. Unresolvable specs fall back to the session model with a warning.|
+|PI_MEMORY_EXIT_SUMMARY_MODEL|provider/model-id|unset (session model)|Model used to write the exit summary, e.g. a cheaper/faster one. Unresolvable specs fall back to the session model with a warning.|
 
-|
-PI_MEMORY_EXIT_SUMMARY_TIMEOUT_MS|
-positive integer (milliseconds)|
-10000|
-Self-imposed timeout for exit-summary generation on quit. Pi awaits shutdown handlers with no timeout, so a hanging provider would otherwise block quitting indefinitely. On expiry nothing is persisted.|
+|PI_MEMORY_EXIT_SUMMARY_TIMEOUT_MS|positive integer (milliseconds)|10000|Self-imposed timeout for exit-summary generation on quit. Pi awaits shutdown handlers with no timeout, so a hanging provider would otherwise block quitting indefinitely. On expiry nothing is persisted.|
 
 ## Troubleshooting
 
 Run the memory_status tool first — it reports most of these at a glance.
 
-|
-Symptom|
-Cause|
-Fix|
+|Symptom|Cause|Fix|
 
-|
-memory_search says qmd is required|
-qmd not installed or not on PATH|
-Install qmd (npm install -g @tobilu/qmd); if installed via Bun, ensure ~/.bun/bin is on PATH|
+|memory_search says qmd is required|qmd not installed or not on PATH|Install qmd (npm install -g @tobilu/qmd); if installed via Bun, ensure ~/.bun/bin is on PATH|
 
-|
-Search returns nothing for terms you know exist|
-Index is stale|
-A background qmd update runs after writes; if disabled (PI_MEMORY_QMD_UPDATE=off), run qmd update manually|
+|Search returns nothing for terms you know exist|Index is stale|A background qmd update runs after writes; if disabled (PI_MEMORY_QMD_UPDATE=off), run qmd update manually|
 
-|
-“need embeddings” on semantic/deep search|
-Vectors not built yet|
-Embedding starts automatically in the background — retry shortly. If PI_MEMORY_QMD_UPDATE is manual/off, run qmd embed yourself|
+|“need embeddings” on semantic/deep search|Vectors not built yet|Embedding starts automatically in the background — retry shortly. If PI_MEMORY_QMD_UPDATE is manual/off, run qmd embed yourself|
 
-|
-Collection pi-memory missing|
-Auto-setup didn't run (qmd installed mid-session)|
-Run any memory_search (auto-creates it) or qmd collection add ~/.pi/agent/memory --name pi-memory|
+|Collection pi-memory missing|Auto-setup didn't run (qmd installed mid-session)|Run any memory_search (auto-creates it) or qmd collection add ~/.pi/agent/memory --name pi-memory|
 
-|
-qmd works in the shell but not from pi on Windows|
-Broken .cmd/.ps1 shims|
-The extension bypasses them by invoking qmd's JS entry with node; make sure the npm global node_modules dir is on PATH|
+|qmd works in the shell but not from pi on Windows|Broken .cmd/.ps1 shims|The extension bypasses them by invoking qmd's JS entry with node; make sure the npm global node_modules dir is on PATH|
 
-|
-Memory isn't being injected after a write|
-Cache-stable snapshot only refreshes at checkpoints|
-Long-term writes refresh next turn; for daily/scratchpad use memory_read, or set PI_MEMORY_SNAPSHOT=per-turn|
+|Memory isn't being injected after a write|Cache-stable snapshot only refreshes at checkpoints|Long-term writes refresh next turn; for daily/scratchpad use memory_read, or set PI_MEMORY_SNAPSHOT=per-turn|
 
 ## Running tests
-
 # Unit tests (no LLM, no qmd — fast, deterministic). Requires Bun.
 npm test
 
@@ -368,34 +265,17 @@ All tests back up and restore existing memory files.
 
 ### Test levels
 
-|
-Level|
-Command|
-Requirements|
-What it tests|
+|Level|Command|Requirements|What it tests|
 
-|
-Unit|
-npm test (test/unit.test.ts)|
-Bun|
-Context builder, truncation, handoff, scratchpad parsing, qmd plumbing|
+|Unit|npm test (test/unit.test.ts)|Bun|Context builder, truncation, handoff, scratchpad parsing, qmd plumbing|
 
-|
-E2E|
-npm run test:e2e (test/e2e.ts)|
-pi + API key|
-Tool registration, write/recall, scratchpad lifecycle, search|
+|E2E|npm run test:e2e (test/e2e.ts)|pi + API key|Tool registration, write/recall, scratchpad lifecycle, search|
 
-|
-Eval|
-npm run test:eval (test/eval-recall.ts)|
-pi + API key + qmd|
-Recall accuracy with vs without selective injection|
+|Eval|npm run test:eval (test/eval-recall.ts)|pi + API key + qmd|Recall accuracy with vs without selective injection|
 
 ## Development
 
 This is a single-file extension (index.ts). No build step required — pi loads TypeScript directly.
-
 # Test with pi directly
 pi -p -e ./index.ts "remember: I prefer dark mode"
 
@@ -407,7 +287,6 @@ cat ~/.pi/agent/memory/MEMORY.md
 Releases are tag-driven. Pushing a v* tag runs the publish workflow, which
 lints, builds, runs the unit tests, verifies the tag matches package.json,
 and then publishes to npm.
-
 # Bump version + create the matching git tag (updates package.json)
 npm version patch # or minor / major
 
@@ -421,9 +300,32 @@ pi install npm:pi-memory
 
 See CHANGELOG.md.
 
-Earendil Inc. & Contributors
-Press Kit
-MIT License
+81.3K
 
-AutoLightDark
-pi.dev domain graciously donated by exe.dev
+downloads / month
+
+17K
+
+this week
+
+Kind:ExtensionVersion:0.4.2Published:4 mo. agoAuthor:jayzengLicense:MITSize:104.5 KBDependencies:0 · 2 peer
+
+## Links
+
+- npmnpmjs.com
+
+- Repositorygithub.com
+
+- Homepagegithub.com
+
+- Issuesgithub.com
+
+- Report this packagegithub.com
+
+Pi CLIPi RoamPi DurableRadius
+DownloadPackagesModelsChangelogDocs
+Press kitTermsPrivacy
+
+Earendil Inc.
+
+pi.dev domain donated by exe.dev

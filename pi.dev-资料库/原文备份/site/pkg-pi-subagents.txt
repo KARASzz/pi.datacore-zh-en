@@ -1,58 +1,53 @@
-Copy SVGDownload SVGPress Kit
-HomeDocumentationNewsPackagesModels
+We've shipped Pi Roam. Create anything, with anyone, anywhere.Read more or Get Roaming
 
-Home→Documentation→News→Packages→Models→
+CLIRoamDurable
+DownloadPackagesModelsChangelogDocsGitHub
 
-GitHubnpmDiscordX
+- CLI
 
-Earendil Inc.
+- Roam
 
+- Durable
+
+- Download
+
+- Packages
+
+- Models
+
+- Changelog
+
+- Docs
+
+- GitHub
+
+ Packages
 # pi-subagents
 
 Pi extension for single-agent delegation and scripted multi-agent workflows
-Packages
-## Package details
-extensionskillprompt
+Third-party package: review its source before you install it
+View source
 
-Install pi-subagents from npm and Pi will load the resources declared by the package manifest.
-
- npm repohome report
-
-$ pi install npm:pi-subagentsCopy
-Packagepi-subagentsVersion0.58.0PublishedAug 27, 2026Downloads340.9K/mo · 113.9K/wkAuthornicopremeLicenseMITTypesextension, skill, promptSize4.2 MBDependencies4 dependencies · 4 peersPi manifest JSON{
- "extensions": [
- "./index.ts"
- ],
- "skills": [
- "./skills"
- ],
- "prompts": [
- "./prompts"
- ]
-}
-
-## Security note
-
-Pi packages can execute code and influence agent behavior. Review the source before installing third-party packages.
-
-## README
+$ pi install npm:pi-subagents
 
 # pi-subagents
 
 pi-subagents lets Pi delegate work to focused child agents. Use it for code review, scouting, implementation, parallel audits, saved workflows, background jobs, and anything else that benefits from a second or third set of model eyes.
 
-https://github.com/user-attachments/assets/702554ec-faaf-4635-80aa-fb5d6e292fd1
+## What's new in 0.91
+
+Watch the video on GitHub
+
+Your agent gets nine small tools in place of 0.90's one large tool and its skill (how they work). Every field is declared, so the tools work the same on every model. Once your agent delegates, it uses less than a third of the context 0.90 did, with every feature kept. In an interactive session, background runs without a timeoutMs no longer stop at 30 minutes; your agent gets a check-in instead. If your AGENTS.md, prompts or permission rules name the subagent tool or load the pi-subagents skill, see the changelog for what to change, and for everything else.
 
 ## Install
-
 pi install npm:pi-subagents
 
-That is the only required step.
+That is the only required step. pi-subagents needs Pi 1.2.0 or newer. Background children use the host's SDK: npm Pi keeps its detached Node runner; the official Pi 1.2.0 Linux x64 standalone release loads the same runner through Pi's embedded SDK, without a separate SDK install. See Standalone background execution for the supported boundary and validation gate.
 
 ## Try this first
 
 You do not need to create agents, write config, or learn slash commands. After installing, ask Pi in plain language:
-
 Use reviewer to review this diff.
 
 Ask oracle for a second opinion on my current plan. Challenge assumptions and tell me what I might be missing.
@@ -67,110 +62,109 @@ That is enough to start. Pi decides whether to call the subagent tool, which age
 
 Pi is the parent session. A subagent is a focused child Pi session with its own job.
 
-When you ask for a subagent, Pi starts the child, gives it the task, and brings the result back. Foreground runs stream in the conversation. Background runs keep working and can be checked later.
+When you ask for a subagent, Pi starts the child, gives it the task, and brings the result back. Foreground children run as sessions inside the parent Pi process and stream in the conversation. Background children run as sessions inside a detached runner process that keeps working and can be checked later.
 
-Installing the extension does not start an automatic reviewer in the background. It gives Pi a delegation tool. If you want every implementation reviewed, say so in your prompt or project instructions:
+Every session without Pi's codemode declares nine small tools, plus contact_supervisor, and they never change during the session:
 
+|Tool|What it does|
+
+|subagent|Starts one child with agent and task, or several in parallel with tasks. A background run wakes your agent when it finishes.|
+
+|subagent_agents|Lists the agents you can launch, or describes one.|
+
+|subagent_status|Shows runs and child questions, or one run.|
+
+|subagent_steer|Redirects a running run.|
+
+|subagent_resume|Continues a finished or paused run.|
+
+|subagent_stop|Ends runs, or pauses them for a later resume.|
+
+|subagent_wait|Waits for runs to finish, when the same turn needs the result.|
+
+|subagent_reply|Answers a child's question.|
+
+|subagent_workflow|Runs a workflow script: steps in order, in parallel, or both.|
+
+Together they take about 2,300 tokens per request (measured on Claude). In a test with no skills or project instructions, fresh agents asked to use subagents launched the right agents in all 12 sessions, and none of their calls to these tools failed (how it was measured). When to delegate is up to you and your project instructions; the tools only say what they do.
+
+With Pi's codemode on at a session's first request, the session declares only subagent and subagent_wait, about 1,050 tokens per request, and your agent calls the other seven from codemode scripts; see Configuration.
+
+Schedules, missions, worktree cleanup, agent files and the other rarely used features are tools of their own that Pi's tool search loads when your agent needs them; see Rarely used tools.
+
+Installing the extension does not start an automatic reviewer in the background. If you want every implementation reviewed, say so in your prompt or project instructions:
 When you finish implementing, run a reviewer subagent before summarizing.
+
+### Delegating by default
+
+Paste this block into your project's AGENTS.md to make a session hand searches and larger changes to subagents without being asked, which keeps its own context small:
+## Delegation
+- Decide whether to delegate before you read any code.
+- Broad searches (where something is handled, every caller of a function): launch a `scout`.
+- A change that touches more than three files: launch a `worker` with the goal; don't read those files first.
+- Independent parts: one subagent each, launched in parallel.
+- A quick lookup in one file or a one-line edit: do it yourself.
+- Don't redo a subagent's work to check it; read only the lines its report cites.
+- You keep the decisions and write the final answer.
+
+With it, broad searches went to a scout in every test run, and a change across seven files went to a worker on Claude Opus 5.5. Claude Sonnet 5 followed it for searches but made the larger change itself, and quick lookups and one-line fixes stayed in the parent on both models. How it was measured
 
 ## Builtin agents
 
 The extension ships with agents you can use immediately:
 
-|
-Agent|
-Use it when you want...|
+|Agent|Use it when you want...|
 
-|
-scout|
-Fast local codebase recon: relevant files, entry points, data flow, risks.|
+|scout|Fast local codebase recon: relevant files, entry points, data flow, risks.|
 
-|
-researcher|
-Web/docs research with sources and a concise research brief.|
+|researcher|Web/docs research with sources and a concise research brief. Requires pi-web-access in the child.|
 
-|
-worker|
-Implementation work. Edits files, validates, escalates unapproved decisions instead of guessing.|
+|evidence-auditor|Independently checks whether important research claims are supported by their sources. Requires pi-web-access in the child.|
 
-|
-reviewer|
-Code review and small fixes against the task/plan, tests, edge cases, and simplicity.|
+|worker|Implementation work. Edits files, validates, escalates unapproved decisions instead of guessing.|
 
-|
-oracle|
-A second opinion before acting. Challenges assumptions without editing.|
+|reviewer|Read-only code review against the task/plan, tests, edge cases, and simplicity.|
 
-|
-delegate|
-A lightweight general delegate that behaves close to the parent session.|
+|oracle|A second opinion before acting. Challenges assumptions without editing.|
 
-Rule of thumb: scout before you understand the code, researcher before you trust external facts, worker to implement, reviewer to check, and oracle when the decision itself feels risky.
+|delegate|A lightweight general delegate that behaves close to the parent session.|
+
+Rule of thumb: scout before you understand the code, researcher before you trust external facts, evidence-auditor before you rely on important research, worker to implement, reviewer to check, and oracle when the decision itself feels risky.
 
 ## Common workflows
 
 The package includes /council and council-mode, plus documented model-based
 council-* profile examples that you add in your own agent directory.
 
-|
-Want|
-Ask naturally|
+|Want|Ask naturally|
 
-|
-Get a second opinion|
-"Ask oracle to review this plan and challenge assumptions."|
+|Get a second opinion|"Ask oracle to review this plan and challenge assumptions."|
 
-|
-Solve a hard problem|
-"Use oracle to investigate this bug before we edit."|
+|Solve a hard problem|"Use oracle to investigate this bug before we edit."|
 
-|
-Review a diff|
-"Use reviewer to review this diff."|
+|Review a diff|"Use reviewer to review this diff."|
 
-|
-Run parallel reviewers|
-"Run reviewers for correctness, tests, and cleanup."|
+|Run parallel reviewers|"Run reviewers for correctness, tests, and cleanup."|
 
-|
-Debate a material decision|
-"Use /council with model-based advisors to compare this decision."|
+|Debate a material decision|"Use /council with model-based advisors to compare this decision."|
 
-|
-Implement then review|
-"Implement this, then review it."|
+|Implement then review|"Implement this, then review it."|
 
-|
-Review until clean|
-"Run a review loop on this change with a max of 3 rounds."|
+|Review until clean|"Run a review loop on this change with a max of 3 rounds."|
 
-|
-Execute a plan carefully|
-"Have worker implement this approved plan, then run reviewers and apply the feedback."|
+|Execute a plan carefully|"Have worker implement this approved plan, then run reviewers and apply the feedback."|
 
-|
-Scout before planning|
-"Use scout to inspect the auth flow before planning."|
+|Scout before planning|"Use scout to inspect the auth flow before planning."|
 
-|
-Run in the background|
-"Run this in the background."|
+|Run in the background|"Run this in the background."|
 
-|
-Use a saved workflow|
-"Run the review chain on this branch."|
+|Use a saved workflow|"Run the review chain on this branch."|
 
-|
-Browse agents|
-"Show me the available subagents."|
+|Browse agents|"Show me the available subagents."|
 
-|
-See running work|
-"Show active async runs." or "Show the subagent fleet."|
+|See running work|"Show active async runs." or "Show the subagent fleet."|
 
-|
-Check setup|
-"Check whether subagents are configured correctly."|
+|Check setup|Run /subagents-doctor.|
 
 For implementation work, the recommended loop is clarify → scout → worker → fresh reviewers → worker. Packaged prompt shortcuts like /parallel-review and /review-loop make these patterns repeatable — see Workflows.
 
@@ -185,60 +179,62 @@ Details, keybindings, and the machine-readable run artifacts are in Observabilit
 For bounded orchestration, maxSubagentSpawnsPerRun limits cumulative logical children in one run tree. It defaults to 64 and stays separate from active concurrency and the session-wide cumulative spawn budget. See Configuration.
 
 ## If something feels off
-
 /subagents-doctor
 
-or ask: "Check whether subagents and intercom are set up correctly."
+It checks the setup of subagents and intercom.
 
-For installed-version help, use /subagents-guide [topic] or subagent({ action: "guide", topic: "workflows" }). The default topic is overview; available topics are overview, workflows, agents, missions, observability, tool-reference, configuration, models, watchdog, and extension-api.
+For installed-version help, use /subagents-guide [topic]. The default topic is overview; available topics are overview, workflows, agents, missions, observability, tool-reference, configuration, models, watchdog, extension-api, and council.
 
 ## Documentation
 
 The full reference lives in docs/:
 
-|
-Doc|
-What's in it|
+|Doc|What's in it|
 
-|
-Agents|
-Custom agents, frontmatter reference, overriding builtins, tools, extensions, skills, per-agent memory.|
+|Agents|Custom agents, frontmatter reference, overriding builtins, tools, extensions, skills, per-agent memory.|
 
-|
-Models|
-Default models, per-role overrides, recommended tiering, fallbacks, thinking levels, model scope enforcement, profiles.|
+|Models|Single-model selection and launch, defaults, per-role overrides, recommended tiering, thinking levels, model scope enforcement, profiles.|
 
-|
-Workflows|
-Orchestration patterns, prompt shortcuts, scripted workflows, worktree isolation, child-to-parent coordination, the recursion guard.|
+|Workflows|Orchestration patterns, prompt shortcuts, scripted workflows, worktree isolation, child-to-parent coordination, the recursion guard.|
 
-|
-Watchdog|
-The opt-in adversarial change reviewer, scope monitoring, LSP checks, and child tool permissions.|
+|Watchdog|The opt-in adversarial change reviewer, scope monitoring, LSP checks, and child tool permissions.|
 
-|
-Tool reference|
-Every subagent parameter, management actions, status/control actions, acceptance gates, external CLI runners.|
+|Tool reference|The nine tools and their fields, the rarely used tools that tool search loads, launch options, acceptance gates, external CLI runners.|
 
-|
-Observability|
-FleetView, the fleet inspector, lifecycle artifacts, events, logs, session sharing.|
+|Observability|FleetView, the fleet inspector, lifecycle artifacts, events, logs, session sharing.|
 
-|
-Missions and schedules|
-Durable mission records, delivery receipts, timed and recurring runs.|
+|Missions and schedules|Durable mission records, delivery receipts, timed and recurring runs.|
 
-|
-Configuration|
-Every config.json key and environment variable.|
+|Configuration|Every config.json key and environment variable.|
 
-|
-Extension API|
-The RPC, delegation API, preflight, capability ceilings, background-work providers, Herdr integration.|
+|Extension API|The RPC, delegation API, preflight, capability ceilings, trusted workflow resources, background-work providers, Herdr integration.|
 
-Earendil Inc. & Contributors
-Press Kit
-MIT License
+771.8K
 
-AutoLightDark
-pi.dev domain graciously donated by exe.dev
+downloads / month
+
+208.7K
+
+this week
+
+Kind:Extension, Skill, Prompt templateVersion:0.91.0Published:2 days agoAuthor:nicopremeLicense:MITSize:11.2 MBDependencies:5 · 5 peer
+
+## Links
+
+- npmnpmjs.com
+
+- Repositorygithub.com
+
+- Homepagegithub.com
+
+- Issuesgithub.com
+
+- Report this packagegithub.com
+
+Pi CLIPi RoamPi DurableRadius
+DownloadPackagesModelsChangelogDocs
+Press kitTermsPrivacy
+
+Earendil Inc.
+
+pi.dev domain donated by exe.dev
