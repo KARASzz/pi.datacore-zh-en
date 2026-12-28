@@ -252,7 +252,7 @@ bun run check:fast
 bun run test:smoke
 bun run build
 
-On macOS and Linux x86-64, a local build requires Prism Forge for the native binary and prints install instructions when it is missing. Set PI_FABRIC_RUST_BUILDER=cargo to build with cargo. Builds with CI=true use Forge only when it is installed.
+Use Cargo for the native binary. With cargo-portable installed, builds target all six platforms by default. Set PI_FABRIC_NATIVE_HOST_ONLY=1 for a host build.
 
 The test suite covers:
 
@@ -296,15 +296,15 @@ Code, documentation, bug reports, and examples are just as welcome. Thank you to
 
 MIT
 
-34.9K
+41.3K
 
 downloads / month
 
-11.9K
+12.7K
 
 this week
 
-Kind:ExtensionVersion:0.154.2Published:1 hr. agoAuthor:monotykamaryLicense:MITSize:23.7 MBDependencies:17 · 8 peer
+Kind:ExtensionVersion:0.154.4Published:8 hr. agoAuthor:monotykamaryLicense:MITSize:23.7 MBDependencies:17 · 8 peer
 
 ## Links
 

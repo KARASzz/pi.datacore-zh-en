@@ -258,7 +258,7 @@ replace removes a range of lines and puts new lines in their place. One edit per
 
 |remove_to|5-char anchor marking the LAST line to remove (inclusive).|
 
-|text|The exact text to write in place of the removed range, as one string: "" deletes the range. A trailing line break sets the newline of the last line written instead of adding a blank line; a lone newline writes one blank line. Embedded \r\n/\r/\n are preserved; escapes in the tool call are decoded once when the call is parsed, and the tool then writes the string it receives as-is, never decoding again — \uXXXX is the character, \\uXXXX the literal text. Legacy arrays are converted to text (elements joined with LF); prefer the string form.|
+|text|The exact text to write in place of the removed range, as one string: "" deletes the range. A trailing line break sets the newline of the last line written instead of adding a blank line; a lone newline writes one blank line. Embedded \r\n/\r/\n split the payload into lines, and every new line inherits the separator the file already uses at that position rather than the ones typed here; escapes in the tool call are decoded once when the call is parsed, and the tool then writes the string it receives as-is, never decoding again — \uXXXX is the character, \\uXXXX the literal text. Legacy arrays are converted to text (elements joined with LF); prefer the string form.|
 
 Example: read showed hasux│old and arvmx│old2; to replace both:
 {
@@ -268,7 +268,7 @@ Example: read showed hasux│old and arvmx│old2; to replace both:
 }
 
 Single line: use the same anchor for remove_from and remove_to.
-A deletion keeps blank lines at the edges of the removed range, so the separators around a block survive the edit; target a blank line on its own to delete it. Deleting every line empties the file; the result names the new empty-line anchor, so a follow-up replace on it can seed content without a read.
+A pure deletion removes exactly the selected range, including blank lines at its edges, just like a non-empty replacement; deleting a single blank line alone removes it, still reporting [H_SEPARATOR_LOST] when it separated two content lines. Deleting every line empties the file; the result names the new empty-line anchor, so a follow-up replace on it can seed content without a read.
 
 The extension checks the request before any file I/O, so a bad request never touches the file.
 
@@ -302,7 +302,7 @@ insert adds lines after or before an existing line without removing anything. Li
 
 |direction|"after" inserts below the anchor line, "before" above it.|
 
-|text|The exact text to insert, as one string: "" inserts one blank line (the same as a lone newline). A trailing line break sets the newline of the last line written instead of adding a blank line. Never include the anchor line. Embedded \r\n/\r/\n are preserved; escapes in the tool call are decoded once when the call is parsed, and the tool then writes the string it receives as-is, never decoding again — \uXXXX is the character, \\uXXXX the literal text. Legacy arrays are converted to text (elements joined with LF); prefer the string form.|
+|text|The exact text to insert, as one string: "" inserts one blank line (the same as a lone newline). A trailing line break sets the newline of the last line written instead of adding a blank line. Never include the anchor line. Embedded \r\n/\r/\n split the payload into lines, and every inserted line inherits the separator the file already uses at that position rather than the ones typed here; escapes in the tool call are decoded once when the call is parsed, and the tool then writes the string it receives as-is, never decoding again — \uXXXX is the character, \\uXXXX the literal text. Legacy arrays are converted to text (elements joined with LF); prefer the string form.|
 
 Nothing is removed and the inserted lines are written exactly as given; the anchor line and every other line stay in place. An empty text payload inserts one blank line. To seed an empty file, read it and insert after the anchor│ empty-line row.
 
@@ -376,7 +376,7 @@ undo_last_change reverts the most recent successful replace, replace_match, inse
 
 - History is persisted and survives session restarts. A failed write does not clear it.
 
-- Undo records older than undoRetentionDays (default 30; 0 keeps them forever) are deleted when the store opens.
+- Undo records older than undoRetentionDays (default 30; 0 keeps them forever) are deleted during startup maintenance.
 
 - Every applied replace, replace_match, insert, copy, or move is undoable; the undo record is saved before the edit is written.
 
@@ -390,7 +390,7 @@ undo_last_change reverts the most recent successful replace, replace_match, inse
 
 - A path with no undo record reports [E_UNDO_NONE], and [E_NOT_FOUND] when that path does not exist either. The record is looked up first, so a file deleted since its last edit is still restored.
 
-- Missing-file cleanup never touches the undo record. The per-session prune removes snapshots and served records of files that no longer exist (both are recomputed on the next read), but the undo history survives, even when the file is temporarily absent during a branch switch.
+- Missing-file cleanup never touches the undo record. The startup maintenance removes snapshots and served records of files that no longer exist (both are recomputed on the next read), but the undo history survives, even when the file is temporarily absent during a branch switch.
 
 - Records are keyed by file path, not by session, so in a multi-conversation host any conversation that names the file can revert its most recent edit, even one made by another conversation.
 
@@ -495,7 +495,7 @@ Settings live in ~/.config/pi-hashline-edit-pro/config.json, created when a sett
 
 |readOnDisabledModels|Read on disabled models|"vanilla"|read for a model matched by disableOnModels: "vanilla" keeps pi's ordinary read active while the anchored edit tools stay off; "remove" disables read with the rest of the anchored tools.|
 
-|undoRetentionDays|Undo retention|30|Days to keep undo history; records older than this are deleted when the store opens. 0 keeps them forever (0-3650).|
+|undoRetentionDays|Undo retention|30|Days to keep undo history; records older than this are deleted during startup maintenance. 0 keeps them forever (0-3650).|
 
 disableOnModels turns off the whole anchored surface for the models you name, so another edit tool (apply_patch, a shell read) can own the session without competing instructions. A match removes outline, replace, replace_match, insert, copy, move, grep, and undo_last_change from the active tools, and also read when Read on disabled models is remove, registering pi's plain grep for those models, and it also skips the auto-read-all injection, the auto-read block after write, the post-edit diff substitution, and the write hook that refuses a write echoing a served anchor. Because the extension's read replaces the built-in one, a matched model has no read at all under remove unless another extension provides one; the default vanilla gives those models pi's ordinary read while the anchored edit tools stay off. The list is checked on session_start, on model_select, and again on before_agent_start, so a model change inside a session switches the surface immediately and another extension cannot re-add the tools mid-session. The default [] leaves every model unchanged.
 
@@ -699,7 +699,7 @@ All state lives under the config directory (see Configuration):
 
 |sessions/<key>.registry.jsonl|The session's anchor ownership log (allocate/free/clear events).|
 
-The undo table contains the complete pre-edit and post-edit text for the latest edit to each file, so treat the store as sensitive data. Undo records older than undoRetentionDays are deleted when the store opens, and SQLite's secure_delete overwrites deleted content. On POSIX systems the state directory is restricted to mode 0700 and the SQLite database plus its WAL/SHM sidecars to 0600. Sidecar logs whose session file is gone are garbage-collected at startup (never the sidecar of a session that is currently loaded in this process); the in-memory ownership of a session is released when that session shuts down and rebuilt from its sidecar on next use. Served records live in memory only and are recomputed on the next read.
+The undo table contains the complete pre-edit and post-edit text for the latest edit to each file, so treat the store as sensitive data. Undo records older than undoRetentionDays are deleted during startup maintenance, and SQLite's secure_delete overwrites deleted content. On POSIX systems the state directory is restricted to mode 0700 and the SQLite database plus its WAL/SHM sidecars to 0600. Sidecar logs whose session file is gone are garbage-collected at startup (never the sidecar of a session that is currently loaded in this process); the in-memory ownership of a session is released when that session shuts down and rebuilt from its sidecar on next use. Served records live in memory only and are recomputed on the next read.
 
 ### Isolated state
 
@@ -708,6 +708,8 @@ Set PI_HASHLINE_DIR before starting pi to an absolute directory to override only
 Config, SQLite (including WAL/SHM and undo history), registry sidecars, and the legacy hash-store.json location all follow the override. A fresh directory starts without shared config or history: no data is copied or imported from the default directory. Legacy migration, if needed, reads only hash-store.json inside the selected directory. Use a separate, access-restricted directory for each isolation scope; undo contains full file text.
 
 Background snapshot pruning and registry sidecar GC skip EPERM/EACCES without deleting records or logging each inaccessible path. Unexpected errors remain visible; tool file-access failures and SQLite errors are not silenced.
+
+Startup snapshot pruning and expired-undo cleanup coalesce per process and database path: concurrent starts share one background task, and a new session starting within one minute of a successful run skips the duplicate cleanup. The interval is measured from completion; cleanup stays off the startup path, and a failed run can retry on the next startup. Every waiting session releases its own anchors for the paths that run found missing; a session skipped during the cooldown does not replay old paths, so anchors of a file recreated meanwhile are not freed by mistake. The shared state also covers extension instances loaded separately in the same process.
 
 ### Environment variables
 
@@ -784,15 +786,15 @@ Set PI_HASHLINE_DEBUG=1 to show an "active" notification at session start.
 
 MIT
 
-9.2K
+9.6K
 
 downloads / month
 
-2.6K
+1.7K
 
 this week
 
-Kind:ExtensionVersion:7.2.1Published:3 wk. agoAuthor:yugimobLicense:MITSize:17.0 MBDependencies:4 · 3 peer
+Kind:ExtensionVersion:7.3.0Published:2 hr. agoAuthor:yugimobLicense:MITSize:17.0 MBDependencies:4 · 3 peer
 
 ## Links
 

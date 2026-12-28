@@ -46,15 +46,17 @@ Full documentation → covers installation, configuration, reference material, g
 
 ## Sponsors
 
+Sponsors fund development. A listing isn't an endorsement.
+
 Want to appear here? →
 
 Our sponsors
 
 ## How it works
 
-## Supported coding CLIs
+## Supported coding agents
 
-CC Safety Net supports these coding agent CLIs on Windows, macOS, and Linux.
+CC Safety Net supports these coding agents on Windows, macOS, and Linux.
 
 |
 
@@ -96,6 +98,12 @@ OpenCode|
 
 Pi|
 
+|
+
+Qwen Code|
+
+VS Code (Copilot agent)|
+
 ## Features
 
 - Blocks destructive commands such as git reset --hard, git push --force, and rm -rf on dangerous targets, and install scripts piped from the internet (curl … | bash), even inside bash -c or python -c. See Blocked commands.
@@ -129,15 +137,15 @@ See CONTRIBUTING.md to report a bug or request a feature.
 
 MIT
 
-229.9K
+267.6K
 
 downloads / month
 
-58.6K
+86K
 
 this week
 
-Kind:ExtensionVersion:2.10.3Published:yesterdayAuthor:kenryuLicense:MITSize:2.2 MBDependencies:0 · 2 peer
+Kind:ExtensionVersion:2.12.5Published:17 hr. agoAuthor:kenryuLicense:MITSize:2.2 MBDependencies:0 · 2 peer
 
 ## Links
 

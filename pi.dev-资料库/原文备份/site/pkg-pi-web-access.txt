@@ -1250,15 +1250,15 @@ Files
 
 |activity.ts|Activity tracking for the observability widget|
 
-727.5K
+744.2K
 
 downloads / month
 
-210.5K
+167.6K
 
 this week
 
-Kind:ExtensionVersion:0.49.0Published:6 days agoAuthor:nicopremeLicense:MITSize:5.2 MBDependencies:9 · 4 peer
+Kind:ExtensionVersion:0.49.0Published:2 wk. agoAuthor:nicopremeLicense:MITSize:5.2 MBDependencies:9 · 4 peer
 
 ## Links
 

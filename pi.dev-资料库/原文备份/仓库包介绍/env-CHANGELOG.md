@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- On Windows, a `pi-env http` request that was cancelled (also a response dropped unread) or ran out of `timeoutMs` could leave its connection open and keep its place among the 64 that run at once until the server sent more or closed it: closing failed for 3 to 5 of 100 new connections on CI. The agent's connections had the same fault.
+
+## [1.12.0] - 2026-12-25
+
 ### Added
 
 - `exec`'s `timeout` and `aborted` errors carry `exitCode` and `exitedAfterMs` when the command's process had exited before, so only what it left running still wrote to its pipes; `RemoteExecutionEnv` and `DaemonCommandsExecutionEnv` give them as `ExecutionError.exited` on a timeout ([#11613](https://github.com/earendil-works/pi/issues/11613)).
@@ -12,7 +18,9 @@
 
 ### Fixed
 
-- On Windows the daemon, `ssh` and `ssh-keygen` start without a console window: a Pi worker starting its pi-env daemon no longer opens a terminal window.
+- On Windows the daemon, `ssh` and `ssh-keygen` start without a console window: a Pi worker starting its pi-env daemon no longer opens a terminal window ([#13537](https://github.com/earendil-works/pi/pull/13537)).
+- On macOS, kept terminals open under a `TMPDIR` too long for their socket paths (a Nix shell's): the runtime folder is then in the per-user temporary folder, where daemons with the default `TMPDIR` find them too ([#13550](https://github.com/earendil-works/pi/issues/13550)).
+- `RemoteExecutionEnv.writeFile` no longer leaves a truncated file when the connection drops or the write is aborted midway: content over 512 KiB is staged in the daemon and written only once all of it arrived (feature `stagedWrite`: `write`'s `stage`, `stageChunk` and `commit`, `docs/protocol.md`); daemons released before it are written to as before ([#13621](https://github.com/earendil-works/pi/issues/13621)).
 
 ## [1.11.0] - 2026-12-21
 

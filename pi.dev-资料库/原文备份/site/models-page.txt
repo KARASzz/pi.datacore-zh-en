@@ -28,7 +28,7 @@ How to add a custom model
 ProvidersAll
 Search providers
 No matching providers.
-Amazon Bedrock208
+Amazon Bedrock209
 Ant Ling5
 Anthropic18
 Azure OpenAI40
@@ -37,7 +37,7 @@ Cerebras3
 Cloudflare AI Gateway52
 Cloudflare Workers AI14
 DeepSeek2
-Fireworks73
+Fireworks75
 GitHub Copilot32
 Google25
 Google AI Ultra5
@@ -54,16 +54,16 @@ Moonshot AI (China)6
 NVIDIA13
 OpenAI39
 OpenAI Codex11
-OpenCode Zen94
-OpenCode Go33
-OpenRouter433
+OpenCode Zen95
+OpenCode Go34
+OpenRouter441
 Qwen Token Plan21
 Qwen Token Plan (China)21
 Qwen Token Plan Individual13
 Qwen Token Plan Individual (China)13
 Radius43
 Together AI22
-Vercel AI Gateway312
+Vercel AI Gateway311
 xAI4
 Xiaomi3
 Xiaomi Token Plan (Amsterdam)3
@@ -97,12 +97,12 @@ Filters
 
 ## Filters
 
-1,759 models
-Clear allShow 1,759 models
+1,771 models
+Clear allShow 1,771 models
 
 |Model|Context|Max output|Input|Output|Cache read / write|
 
-|Amazon Bedrock208 models|
+|Amazon Bedrock209 models|
 
 |AU Anthropic Claude Opus 4.6au.anthropic.claude-opus-4-6-v1|1M|128K|$5.5|$27.5|$0.55 / $6.88|
 
@@ -117,6 +117,8 @@ Clear allShow 1,759 models
 |Claude Fable 5.1 (Global)global.anthropic.claude-fable-5-1|1M|128K|$10|$50|$0.25 / $12.5|
 
 |Claude Fable 5.1 (US)us.anthropic.claude-fable-5-1|1M|128K|$11|$55|$0.275 / $13.75|
+
+|Claude Fable 5.2 (EU)eu.anthropic.claude-fable-5-2|1M|128K|$8.8|$44|$0.22 / $11|
 
 |Claude Fable 5.2 (Global)global.anthropic.claude-fable-5-2|1M|128K|$8|$40|$0.2 / $10|
 
@@ -342,8 +344,6 @@ Clear allShow 1,759 models
 
 |GPT-6 Luna (Global)global.openai.gpt-6-luna|1.05M|128K|$0.1*|$0.5*|$0.01 / $0.125|
 
-|GPT-6 Luna (US)us.openai.gpt-6-luna|1.05M|128K|$0.11*|$0.55*|$0.011 / $0.138|
-
 More models
 
 - Amazon Bedrock
@@ -382,6 +382,11 @@ global.anthropic.claude-fable-5-1
 us.anthropic.claude-fable-5-1
 
 1M context$11 in$55 out
+
+- Claude Fable 5.2 (EU)
+eu.anthropic.claude-fable-5-2
+
+1M context$8.8 in$44 out
 
 - Claude Fable 5.2 (Global)
 global.anthropic.claude-fable-5-2
@@ -942,11 +947,6 @@ openai.gpt-6-luna
 global.openai.gpt-6-luna
 
 1.05M context$0.1 in$0.5 out
-
-- GPT-6 Luna (US)
-us.openai.gpt-6-luna
-
-1.05M context$0.11 in$0.55 out
 
 More models
 

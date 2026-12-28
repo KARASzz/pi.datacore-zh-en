@@ -65,10 +65,15 @@ lets a new person join. A person sees and ends their own sign-ins; the owners en
   OS user may ask the server for one over the data directory's socket: Pi trusts that user.
 - A valid owner link always signs in, whoever the browser is signed in as. On an invite link, a browser signed in as a
   person who exists keeps its sign-in and gets the invite's role as that person.
+- In the Radius shell, the invite page stays behind the shell's loading screen while it redeems the link. It shows
+  itself only to ask a newcomer's name or to say why a link was refused, and goes behind the loading screen again
+  before it opens the place.
 - A one-use invite is spent only after the newcomer's sign-in is issued, so a failed sign-in spends nothing and trying
   again signs in the same person. A several-use link makes a new person at each use.
 - A sign-in unused for 400 days ends. Ending a sign-in (Sign out, End sign-ins, removing the person) closes its open
   connections at once.
+- A renamed person stays signed in and connected everywhere, under the new name: what they send next has it, on every
+  device. What they sent before keeps the name it was sent with.
 - Owners are never signed out by End sign-ins ("Owners can't be signed out here.").
 - Signing out ends only the sign-in this tab started with, not one another tab kept since; a sign-in another plugin's
   authenticator made is refused here and the page stays signed in.

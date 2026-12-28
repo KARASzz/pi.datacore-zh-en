@@ -25,63 +25,63 @@ DownloadPackagesModelsChangelogDocsGitHub
 
 ### Made by Earendil
 Official
-- 1@earendil-works/pi-voice2.6K/mo2,558 downloads last month
+- 1@earendil-works/pi-voice3.7K/mo3,656 downloads last month
 Local speech-to-text for Pi
 
-- 2@earendil-works/pi-radius854/mo854 downloads last month
+- 2@earendil-works/pi-radius1.2K/mo1,161 downloads last month
 Radius provider, web search, and API access for Pi
 
 ### Most downloaded
 Last 30 days
-- 1billion-context2.8M/mo2,826,265 downloads last month
-A context-compression plugin — small context windows (a 100K context is enough), 5x fewer tokens, month-long single sessions (billions of tokens), and compression quality — for all agents: pi, OpenCode, Codex, Claude Code, and more. billion-context is all
-
-- 2pi-mcp-adapter2.8M/mo2,759,947 downloads last month
+- 1pi-mcp-adapter3.1M/mo3,085,212 downloads last month
 MCP (Model Context Protocol) adapter extension for Pi coding agent
 
-- 3modern-web-guidance1.9M/mo1,873,239 downloads last month
+- 2billion-context2.7M/mo2,684,190 downloads last month
+A context-compression plugin — small context windows (a 100K context is enough), 5x fewer tokens, month-long single sessions (billions of tokens), and compression quality — for all agents: pi, OpenCode, Codex, Claude Code, and more. billion-context is all
+
+- 3modern-web-guidance1.9M/mo1,889,367 downloads last month
 Keep your agent up to date on the latest web best practices.
 
-- 4pi-sleep-agent1.6M/mo1,596,336 downloads last month
+- 4pi-sleep-agent1.6M/mo1,644,601 downloads last month
 A reviewable sleep and dream cycle for Pi agent memory.
 
-- 5pi-subagents771.8K/mo771,769 downloads last month
+- 5pi-subagents842.3K/mo842,321 downloads last month
 Pi extension for single-agent delegation and scripted multi-agent workflows
 
 ### Rising
 Busiest week for their size
-- 1@howaboua/pi-cache-hit-predictor39.7K/wk39,664 downloads last week
-Predicts reusable prompt-cache prefixes when Pi switches model or reasoning lanes.
+- 1@lusor/pi-phone-use67.1K/wk67,104 downloads last week
+Phone use for Pi. Scrape, crawl and interact with mobile app data on iOS and Android devices through Lusor.
 
-- 2@piewf/pi-ext-roles39.5K/wk39,459 downloads last week
-Independent Pi role resolution options, contributions and native startup launcher
+- 2@agimon-ai/po-di40.3K/wk40,274 downloads last week
+Portable Effect dependency graph, lifecycle and readiness primitives.
 
-- 3@howaboua/pi-unicode-charts39.7K/wk39,744 downloads last week
-Terminal-native Unicode charts for Pi Markdown
+- 3projectops33.9K/wk33,938 downloads last week
+One npx install for GitHub release automation: semantic versioning, changelogs, release PRs, CI/CD workflows and AI agent skills
 
-- 4pi-extensible-workflows40.3K/wk40,348 downloads last week
-Deterministic multi-agent workflow orchestration and codemode scripts for Pi
+- 4@agimon-ai/po-mesh40.9K/wk40,862 downloads last week
+Host-neutral network election core and deterministic safety simulator.
 
-- 5@howaboua/pi-better-skills-tool42K/wk42,023 downloads last week
-Progressive skill discovery for Pi, Code Mode and Notebook Mode.
+- 5@amaster.ai/pi-image-gen30.7K/wk30,673 downloads last week
+Pi extension for image generation via OpenAI gpt-image, Google Nano Banana (Gemini), Alibaba Qwen-Image, OpenRouter, and custom providers.
 
 ## All packages
 
-6,070 packages
+5,385 packages
 
 Kind
 
-- All6,070
+- All5,385
 
-- Extensions3,366
+- Extensions2,946
 
-- Skills355
+- Skills326
 
-- Prompts53
+- Prompts49
 
-- Themes95
+- Themes79
 
-- Other2,441
+- Other2,199
 
 Official only
 SortDownloads
@@ -91,125 +91,125 @@ Last updated
 
 Name
 
-- billion-context
-2.8M/mo2,826,265 downloads last month
-A context-compression plugin — small context windows (a 100K context is enough), 5x fewer tokens, month-long single sessions (billions of tokens), and compression quality — for all agents: pi, OpenCode, Codex, Claude Code, and more. billion-context is all
-Packageranxiangleiv0.1.2192 wk. ago
-
 - pi-mcp-adapter
-2.8M/mo2,759,947 downloads last month
+3.1M/mo3,085,212 downloads last month
 MCP (Model Context Protocol) adapter extension for Pi coding agent
 Extensionnicopremev7.0.12 mo. ago
 
+- billion-context
+2.7M/mo2,684,190 downloads last month
+A context-compression plugin — small context windows (a 100K context is enough), 5x fewer tokens, month-long single sessions (billions of tokens), and compression quality — for all agents: pi, OpenCode, Codex, Claude Code, and more. billion-context is all
+Packageranxiangleiv0.1.2193 wk. ago
+
 - modern-web-guidance
-1.9M/mo1,873,239 downloads last month
+1.9M/mo1,889,367 downloads last month
 Keep your agent up to date on the latest web best practices.
-Packagepaulirishv1.0.5last wk.
+Packagepaulirishv1.0.52 wk. ago
 
 - pi-sleep-agent
-1.6M/mo1,596,336 downloads last month
+1.6M/mo1,644,601 downloads last month
 A reviewable sleep and dream cycle for Pi agent memory.
-Extensionaydinnyunusv0.8.314 days ago
+Extensionaydinnyunusv0.8.31last wk.
 
 - pi-subagents
-771.8K/mo771,769 downloads last month
+842.3K/mo842,321 downloads last month
 Pi extension for single-agent delegation and scripted multi-agent workflows
-Extensionnicopremev0.91.02 days ago
+Extensionnicopremev0.91.0last wk.
 
 - pi-web-access
-727.5K/mo727,462 downloads last month
+744.2K/mo744,216 downloads last month
 Web search, URL fetching, GitHub repo cloning, PDF extraction, YouTube video understanding, and local video analysis for Pi coding agent. Supports OpenAI, Brave, Parallel, TinyFish, Searchinfinity, Querit, Tavily, Firecrawl, Crawl4AI, Jina, Kagi, Ollama,
-Extensionnicopremev0.49.06 days ago
+Extensionnicopremev0.49.02 wk. ago
 
 - context-mode
-361.5K/mo361,501 downloads last month
+376.4K/mo376,378 downloads last month
 Context window saver for 11 coding agents. Local and free: sandboxed code execution, FTS5 search, session continuity.
-Packagemksgluv2.2.2417 hr. ago
+Packagemksgluv2.2.253 days ago
 
 - openwiki
-341.4K/mo341,350 downloads last month
+348.6K/mo348,607 downloads last month
 A CLI that uses a DeepAgents documentation agent to generate and maintain an OpenWiki for a codebase.
-Packagebasproulv0.11.03 days ago
+Packagebasproulv0.11.0last wk.
 
 - pi-claude-bridge
-337.6K/mo337,587 downloads last month
+343.6K/mo343,575 downloads last month
 Pi extension that uses Claude Code (via Agent SDK) as a model provider.
-Extensionelidickinsonv0.13.419 hr. ago
+Extensionelidickinsonv0.13.46 days ago
 
 - @dietrichgebert/ponytail
-318.4K/mo318,367 downloads last month
+324.6K/mo324,612 downloads last month
 Lazy senior dev mode for AI agents. The best code is the code you never wrote.
 Skilldietrichgebertv5.4.02 wk. ago
 
-- pi-deltabox
-234.4K/mo234,411 downloads last month
-Pi extension: agent-native sandbox sessions with diff/commit/abort, powered by deltabox-lite
-Packagexeonliuv0.1.73 wk. ago
+- pi-intercom
+275.7K/mo275,651 downloads last month
+No description.
+Packagenicopremev0.19.0last mo.
 
 - cc-safety-net
-229.9K/mo229,924 downloads last month
+267.6K/mo267,602 downloads last month
 A coding agent CLI hook - block destructive commands and secret file access
-Packagekenryuv2.10.3yesterday
+Packagekenryuv2.12.517 hr. ago
 
 - @juicesharp/rpiv-ask-user-question
-225.9K/mo225,856 downloads last month
+217.9K/mo217,902 downloads last month
 Pi extension. A structured questionnaire the model can put to you when it would otherwise guess, with typed options instead of free-form replies.
-Extensionjuicesharpv2.16.04 wk. ago
+Extensionjuicesharpv2.16.0last mo.
 
 - glimpseui
-203.5K/mo203,482 downloads last month
+207.9K/mo207,918 downloads last month
 Native micro-UI for scripts and agents — cross-platform WebView windows with bidirectional JSON communication
-Prompt templatehazav0.8.17 mo. ago
+Prompt templatehazav0.8.18 mo. ago
 
-- pi-intercom
-196.6K/mo196,591 downloads last month
-No description.
-Packagenicopremev0.19.04 wk. ago
+- pi-deltabox
+186.9K/mo186,869 downloads last month
+Pi extension: agent-native sandbox sessions with diff/commit/abort, powered by deltabox-lite
+Packagexeonliuv0.1.74 wk. ago
 
 - @tintinweb/pi-subagents
-183.4K/mo183,434 downloads last month
+184.5K/mo184,471 downloads last month
 Claude Code-like subagents and workflow orchestration for the pi coding agent — parallel execution, live widget, fleet view, custom agent types, mid-run steering, dynamic workflows, Claude Code compatibility, look and feel.
-Extensiontintinwebv0.27.0last wk.
+Extensiontintinwebv0.27.02 wk. ago
 
-- pi-mcp-extension
-149K/mo148,954 downloads last month
-Full-featured, lightweight MCP extension for the Pi coding agent: stdio, SSE & Streamable HTTP transports, OAuth 2.1 (PKCE + DCR), lazy/eager lifecycles — minimal dependencies, zero bloat.
-Extensionirahardiantov1.16.219 hr. ago
+- pi-background-tasks
+182.2K/mo182,226 downloads last month
+Pi extension for durable background shell tasks, read-only delegated agents, local attested Pi runs, and fixed-purpose Fusion workflows through child Pi processes.
+Extensionismailsaleekhv2.8.12 days ago
+
+- pi-context-view
+168.3K/mo168,257 downloads last month
+Pi extension to visualize context usage and inspect the hidden parts: base prompt, tools defs, and extension injections
+Extensiondimk90v0.10.03 wk. ago
+
+- pi-schedule-prompt
+147.9K/mo147,911 downloads last month
+Pi's Heartbeat - A pi extension for scheduling recurring and one-shot main agent or background prompts with cron-like functionality
+Extension · Prompt templatetintinwebv0.5.1last mo.
+
+- pi-extensible-workflows
+147.8K/mo147,846 downloads last month
+Deterministic multi-agent workflow orchestration and codemode scripts for Pi
+Packagevekexasiav6.4.0last mo.
 
 - @onkernel/browser-loop
 147.8K/mo147,790 downloads last month
 Browser tools for your agent: framework-neutral tool catalog, per-model compilation, Kernel-browser execution, and a pi binding + extension
 Extensionmasnwilliamsv0.12.14 mo. ago
 
-- pi-rtk-optimizer
-133.1K/mo133,062 downloads last month
-Pi extension that optimizes RTK command rewriting and tool output compaction for the coding agent.
-Extensionmasuriiv0.9.06 mo. ago
+- @howaboua/pi-better-skills-tool
+146.5K/mo146,462 downloads last month
+Progressive skill discovery for Pi, Code Mode and Notebook Mode.
+Extension · Skillhowabouav0.0.205 days ago
 
-- @juicesharp/rpiv-todo
-125.6K/mo125,632 downloads last month
-Pi extension. A todo list for the model, rendered as a live overlay that survives /reload and conversation compaction.
-Extensionjuicesharpv2.16.04 wk. ago
+- @howaboua/pi-unicode-charts
+145.1K/mo145,138 downloads last month
+Terminal-native Unicode charts for Pi Markdown
+Extensionhowabouav0.1.72 wk. ago
 
-- pi-background-tasks
-123.3K/mo123,321 downloads last month
-Pi extension for durable background shell tasks, read-only delegated agents, local attested Pi runs, and fixed-purpose Fusion workflows through child Pi processes.
-Extensionismailsaleekhv2.8.016 hr. ago
-
-- pi-advisor-flow
-121.6K/mo121,649 downloads last month
-Advanced Executor/Advisor flow for Pi and OMP, fully configurable and extendable.
-Extensionphilipbrembeckv0.19.03 days ago
-
-- pi-lens
-115.1K/mo115,057 downloads last month
-Real-time code feedback for pi — LSP, linters, formatters, type-checking, structural analysis & booboo
-Extensionapmantzav4.7.04 days ago
-
-- @plannotator/pi-extension
-108K/mo108,034 downloads last month
-Plannotator Pi extension - interactive plan review with annotations, annotate agent messages, and review code/PRs
-Packagebacknotpropv0.29.5217 hr. ago
+- @howaboua/pi-cache-hit-predictor
+144.9K/mo144,931 downloads last month
+Predicts reusable prompt-cache prefixes when Pi switches model or reasoning lanes.
+Extensionhowabouav0.0.22 wk. ago
 
 More packages
 

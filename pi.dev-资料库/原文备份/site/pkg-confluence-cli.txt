@@ -1371,15 +1371,15 @@ You can view your stats with confluence stats, or disable tracking by setting: e
 
 Made with ❤️ for the Confluence community
 
-95K
+86K
 
 downloads / month
 
-18.2K
+10.5K
 
 this week
 
-Kind:Extension, SkillVersion:2.31.6Published:last wk.Author:pchuriLicense:MITSize:694.2 KBDependencies:10 · 1 peer
+Kind:Extension, SkillVersion:2.31.7Published:5 days agoAuthor:pchuriLicense:MITSize:3.1 MBDependencies:11 · 1 peer
 
 ## Links
 

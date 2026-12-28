@@ -300,15 +300,15 @@ pi install npm:pi-memory
 
 See CHANGELOG.md.
 
-81.3K
+100.9K
 
 downloads / month
 
-17K
+37.4K
 
 this week
 
-Kind:ExtensionVersion:0.4.2Published:4 mo. agoAuthor:jayzengLicense:MITSize:104.5 KBDependencies:0 · 2 peer
+Kind:ExtensionVersion:0.4.2Published:5 mo. agoAuthor:jayzengLicense:MITSize:104.5 KBDependencies:0 · 2 peer
 
 ## Links
 

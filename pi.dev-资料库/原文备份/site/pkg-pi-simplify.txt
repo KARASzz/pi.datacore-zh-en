@@ -69,11 +69,11 @@ The agent may read surrounding code for context, but edits stay within the chang
 
 MIT
 
-87.6K
+102K
 
 downloads / month
 
-38.6K
+27.9K
 
 this week
 

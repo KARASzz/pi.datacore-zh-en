@@ -194,15 +194,15 @@ More modules and whole setups (overnight runs, CI, task templates) are in docs/e
 
 MIT
 
-62.6K
+68.2K
 
 downloads / month
 
-18.6K
+16.9K
 
 this week
 
-Kind:ExtensionVersion:0.39.4Published:2 days agoAuthor:tmonkLicense:MITSize:3.2 MBDependencies:0 · 4 peer
+Kind:ExtensionVersion:0.39.4Published:6 days agoAuthor:tmonkLicense:MITSize:3.2 MBDependencies:0 · 4 peer
 
 ## Links
 

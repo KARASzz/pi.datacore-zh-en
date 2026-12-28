@@ -38,7 +38,7 @@ Agents installing this repo: read install.md.
 
  
 
-44K GitHub stars · 1.3M npm downloads (read 2026-12-22, stats.json) · on the Hacker News front page and GitHub Trending: charts and sources
+44K GitHub stars · 1.3M npm downloads (read 2026-12-25, stats.json) · on the Hacker News front page and GitHub Trending: charts and sources
 
 The Context Mode plugin is free and local, with its source open on GitHub. Context Mode Gateway is a separate hosted service with its own account and subscription. It takes the same idea from tool output to the whole conversation: Gateway Recall keeps long sessions searchable, and Gateway Memory shares what your agents learn across sessions and tools. See how the Gateway works
 
@@ -551,7 +551,7 @@ Commands in the agent: /ctx-stats shows the ctx_stats result, /ctx-doctor runs c
 
 |Fetch of a URL, for ctx_index|Your agent asks for a page. The fetch blocks private and link-local addresses, checks each address the host name points to, connects to the address it checked, and checks again at each redirect.|fetch.ts|
 
-|One read of the npm dist-tags, with git ls-remote of the release tags as the fallback|You run context-mode doctor, to check for a new version|doctor-env.ts|
+|One read of the npm dist-tags from the registry npm uses (your .npmrc mirror, else registry.npmjs.org), with git ls-remote of the release tags as the fallback|You run context-mode doctor, to check for a new version|doctor-env.ts|
 
 |npm i -g context-mode, or gh issue create|You run context-mode upgrade, or you press a key to send the debug report|commands.ts|
 
@@ -687,15 +687,15 @@ Report a defect on Discord with the full /ctx-doctor report, and send ideas ther
 
 Videos. Better Stack on Context Mode. Make your own video and share it on Discord; we add videos over 10K views here.
 
-361.5K
+376.4K
 
 downloads / month
 
-108.1K
+90.1K
 
 this week
 
-Kind:Extension, SkillVersion:2.2.24Published:17 hr. agoAuthor:mksgluLicense:Elastic-2.0Size:7.2 MBDependencies:0
+Kind:Extension, SkillVersion:2.2.25Published:3 days agoAuthor:mksgluLicense:Elastic-2.0Size:7.4 MBDependencies:0
 
 ## Links
 
