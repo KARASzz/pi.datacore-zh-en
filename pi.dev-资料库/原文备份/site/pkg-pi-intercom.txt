@@ -767,15 +767,15 @@ Use pi-messenger for multi-agent swarms working on a shared task. Use pi-interco
 
 - Broker lifecycle — The broker auto-spawns on first use and exits once no sessions are connected and its mailbox is empty; sessions reconnect automatically if the broker restarts
 
-196.6K
+275.7K
 
 downloads / month
 
-82.4K
+102.1K
 
 this week
 
-Kind:Extension, SkillVersion:0.19.0Published:4 wk. agoAuthor:nicopremeLicense:MITSize:545.9 KBDependencies:1 · 4 peer
+Kind:Extension, SkillVersion:0.19.0Published:last mo.Author:nicopremeLicense:MITSize:545.9 KBDependencies:1 · 4 peer
 
 ## Links
 

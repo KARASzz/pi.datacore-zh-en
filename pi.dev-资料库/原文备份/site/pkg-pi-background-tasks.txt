@@ -48,7 +48,7 @@ pi-background-tasks adds background jobs, delegated agents, and multi-model Fusi
 
 |Package|pi-background-tasks|
 
-|Version|2.8.0|
+|Version|2.8.1|
 
 |Node engine|>=22.19.0|
 
@@ -405,15 +405,15 @@ Keep user-facing claims tied to source. If you change public schemas, command be
 
 For startup work, use scripts/benchmark-cold-load.mjs with an owned output/scratch root, explicit --runtime source|compiled, and at least 30 fresh-process samples; the exact command and interpretation rules are in Testing operations. Its “cold” result means an empty JavaScript/Jiti module cache, not a flushed filesystem cache. It is distribution evidence, not a flaky CI threshold. Published Pi entrypoints use precompiled JavaScript; disabled delegate/Fusion/attribution lanes, the dock UI, and attested execution stay outside process-only static startup. Load those entrypoints through Pi; dist/src/** contains private implementation chunks and is not a set of standalone Node entrypoints. Native-Windows and vendor compiled-Bun timing still require their own evidence.
 
-123.3K
+182.2K
 
 downloads / month
 
-51.2K
+82.6K
 
 this week
 
-Kind:ExtensionVersion:2.8.0Published:16 hr. agoAuthor:ismailsaleekhLicense:ISCSize:5.8 MBDependencies:1 · 4 peer
+Kind:ExtensionVersion:2.8.1Published:2 days agoAuthor:ismailsaleekhLicense:ISCSize:5.8 MBDependencies:1 · 4 peer
 
 ## Links
 

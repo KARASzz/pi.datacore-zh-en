@@ -464,15 +464,15 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 “Simplicity is the ultimate sophistication, but integrity is the ultimate requirement.”
 
-20K
+21K
 
 downloads / month
 
-4.8K
+6.5K
 
 this week
 
-Kind:Extension, Skill, Prompt templateVersion:2.103.3Published:6 hr. agoAuthor:danielvmLicense:MITSize:11.5 MBDependencies:8
+Kind:Extension, Skill, Prompt templateVersion:2.103.3Published:5 days agoAuthor:danielvmLicense:MITSize:11.5 MBDependencies:8
 
 ## Links
 

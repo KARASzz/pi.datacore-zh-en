@@ -675,11 +675,11 @@ For npm package installs, this documented agent-dir file is separate from the pa
 
 See theme.example.json for all available options.
 
-13.6K
+12.8K
 
 downloads / month
 
-3.3K
+2.7K
 
 this week
 

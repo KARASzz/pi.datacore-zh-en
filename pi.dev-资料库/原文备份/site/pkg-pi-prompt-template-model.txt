@@ -738,11 +738,11 @@ $@
 
 - run-prompt must be explicitly enabled with /prompt-tool on.
 
-14.8K
+14K
 
 downloads / month
 
-2.8K
+2.7K
 
 this week
 

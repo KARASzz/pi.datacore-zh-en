@@ -209,15 +209,15 @@ The full reference lives in docs/:
 
 |Extension API|The RPC, delegation API, preflight, capability ceilings, trusted workflow resources, background-work providers, Herdr integration.|
 
-771.8K
+842.3K
 
 downloads / month
 
-208.7K
+242.5K
 
 this week
 
-Kind:Extension, Skill, Prompt templateVersion:0.91.0Published:2 days agoAuthor:nicopremeLicense:MITSize:11.2 MBDependencies:5 · 5 peer
+Kind:Extension, Skill, Prompt templateVersion:0.91.0Published:last wk.Author:nicopremeLicense:MITSize:11.2 MBDependencies:5 · 5 peer
 
 ## Links
 

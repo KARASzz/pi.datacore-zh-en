@@ -28,10 +28,10 @@ switch per tool), and each call still needs Work on This device.
 at each call:
 
 - `apply({})`: builds the plugins whose files changed and loads them on the server and in every session's worker (this
-  one too: the call goes on), as `pi-roam apply`; the pages get the new web scripts. Answers
-  `{ kind: "applied", plugins, record }`: the plugins it added, changed or removed (`name (path)`), and the record:
-  each step's hosts with what failed and Chord's `file:line:column: text` lines, and `restartNeeded` with the base
-  files changed. A failure is an error result, its value still the record. Not run again after a crash.
+  one too: the call goes on), as `pi-roam apply`; open pages load the new web scripts by themselves, nobody reloads
+  them. Answers `{ kind: "applied", plugins, record }`: the plugins it added, changed or removed (`name (path)`), and
+  the record: each step's hosts with what failed and Chord's `file:line:column: text` lines, and `restartNeeded` with
+  the base files changed. A failure is an error result, its value still the record. Not run again after a crash.
 - `restart({})`: restarts the server, which loads changed base files; the main agent's only (a subagent restarts no
   server). Your run goes on after it, and the call answers `{ restarted: true }` only after the restart (at most 2
   minutes). Refused, the server running on, where no
@@ -76,7 +76,9 @@ if (applied.kind === "applied" && applied.record.restartNeeded.length > 0)
   await tools.pi__control__plugins__restart({}); // answers { restarted: true } after the restart
 ```
 
-Never `pi-roam restart` from the agent's own shell: it stops the server and with it the worker running the command.
+Not `pi-roam restart` from the agent's own shell: the Pi restarts, but the command is cut off with the session's worker,
+where the tool answers after the restart. It is for moving to another build, which the tool never does (it runs the same
+one again); on Windows the first time from a terminal outside the Pi (`docs/base.md`, "`pi-roam restart`").
 
 ## For people
 

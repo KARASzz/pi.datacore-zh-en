@@ -453,15 +453,15 @@ Changelog
 
 MIT License; see LICENSE.
 
-7.6K
+8.4K
 
 downloads / month
 
-3.4K
+1.3K
 
 this week
 
-Kind:Extension, SkillVersion:0.41.8Published:3 days agoAuthor:dracondLicense:MITSize:5.6 MBDependencies:0 · 5 peer
+Kind:Extension, SkillVersion:0.41.8Published:last wk.Author:dracondLicense:MITSize:5.6 MBDependencies:0 · 5 peer
 
 ## Links
 

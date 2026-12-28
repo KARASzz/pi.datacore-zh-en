@@ -16,8 +16,8 @@ plugins/<plugin>/     a folder of a repository (the built-ins: apps/roam/plugins
   messages.ts         <plugin>Plugin.messages(…): every text a person reads
   store.ts            the store object: tables, named queries, writes
   server.ts           server facet: thingServer, the store, routes
-  worker.ts           worker facet: thingTools (an acting kind's tools) or thingHarness (a shaping part) (harness.md);
-                      tools of your own the agents get come through an agent tools kind (harness.md "Agent tools")
+  worker.ts           worker facet: switchedTools (the agents' tools, from a set each place switches: harness.md
+                      "The rule") or thingHarness (a shaping part)
   web.tsx             page facet: thingPage, views (page.md)
   test/               one test file per source file
   README.md           what it does, for people choosing plugins: a `# Title` line and a paragraph (required)
@@ -44,7 +44,7 @@ sources (`allowSources`), require plugins by name and deny them (target §28, "T
 
 - Each facet is `export default defineFacet((host, self) => { … })`, found by file name; nothing registers a plugin.
   `plugin()` makes the names, and the facets register what they serve with `defineFacet` and the things layer's
-  helpers (`thingServer` from `/v1/server`, `thingPage` from `/v1/web`) and the harness's (`thingTools`,
+  helpers (`thingServer` from `/v1/server`, `thingPage` from `/v1/web`) and the harness's (`switchedTools`,
   `thingHarness` from `/v1/worker/harness`).
 - **Names** ([target-api.md](target-api.md) §2 "Names"): `plugin.ts`'s
   `markdownDocumentsPlugin = plugin("pi.markdown-documents")` makes every name the plugin declares:
@@ -196,8 +196,10 @@ acme-tools/                          apps/roam/plugins/      (the root is one re
   `import { PollsKind } from "@acme/polls/contract"`): the contract is copied into your plugin, and the polls plugin
   must be installed in the Pi too for anything to serve it. Never a path into another plugin's folder or the base's
   `src/`: `test/api-surface.test.ts` refuses it for the built-ins.
-- **Tests** import `/v1*`, `/v1/testing` and their own plugin's files; built-in plugins' tests also the shared helpers
-  under `apps/roam/test/`: [testing.md](testing.md), "What runs where".
+- **Tests** are in `test/`: `<name>.test.ts` for server code, workers and pure functions, `<name>.test.tsx` for a component,
+  which runs in a real Chromium on a real server. Which one a rule needs, and what makes it good and fast:
+  [testing.md](testing.md), "Which test". They import `/v1*`, `/v1/testing`, `/v1/testing/component` and their own plugin's
+  files; built-in plugins' tests also the shared helpers under `apps/roam/test/` ("What runs where: the tiers").
 - **Built-in or under test:** a folder in `apps/roam/plugins/` is built-in, loaded by every Pi and test server; a plugin
   elsewhere is loaded with `testServer({ plugins: [dir] })` (`dir` a repository: its plugins load from a root of their
   own). A built-in folder passed there is refused as a duplicate.
@@ -273,7 +275,7 @@ const DocumentKind = markdownDocumentsPlugin.thing("document", {
 | `atLeast` (per tick) | the lowest rung that has it: reading Viewer, using and changing content Participant, configuring Editor, none (Admin's) for what only an Admin should do; a plugin role in a list (`[admin, Moderator]`); `{ people: editor, agents: admin }` for a tick that changes what agents may do (their tools, Defaults, instructions), so a session's own agents (Editor of it) don't and a setup agent (Admin) does |
 | `here` (per tick) | `true`: the tick's rung is read by the role at the place the thing is opened through, uncapped, where a thing from above otherwise gives at most Participant (target §11); a here tick names rungs only, no plugin role, and no tick naming a plugin role gives it, directly or through others (the role at a place below is read by its rung), and gives no member, only other ticks (nor a member through them): a flag other code reads from the caller's answer at its place (a machine's Use: Editor at the place, hands-on; `machineAccess`). Left out: `false` |
 | `make` | who may make one: `{ atLeast, for? }` (`atLeast` a rung or `{ people, agents }`; `for: "people"` for credentials, money, code); none: only its plugin's server code |
-| `placeAtLeast` | the rung (one, or `{ people, agents }`) a caller needs at a place, beyond its Hide and Move, to Disable here or Enable here one of these things there, move one in or out, or remove one living there; refused naming the rung. A quiet place hides none of them, only their own switch does. For a thing that sets what others may do at its place (the agent to agent kind: `admin`). Left out: the place's ticks alone |
+| `placeAtLeast` | the rung (one, or `{ people, agents }`) a caller needs at a place, beyond its Hide and Move, to Disable here or Enable here one of these things there, move one in or out, or remove one living there; refused naming the rung. For a thing that sets what others may do at its place: `{ people: editor, agents: admin }` where agents make one only as Admin, or never (tool sets have it from `toolSwitches`), so an agent deletes nothing it could not have made; the agent to agent kind asks `admin`. A closed place hides these from above as every other kind's, until somebody shows one there. Left out: the place's ticks alone |
 | `override` | where things of the kind are, and which apply (the default, left out, is additive). **Additive** (documents, instructions, logins): any number per place, every one from Pi down applies (a session's agents get every instructions thing on the path, each place's by name, the nearest place last); a place below hides one it doesn't want with Disable here (`hideThing`, Hide's tick: that one is gone there and below, the rest stay; a session keeps only some of its project's rules), a quiet place hides them all. **`override: true`** (coding tools, AGENTS.md files, skills, templates, session defaults: one setting a place may change): one per place (a second make or a move into a place with one is refused, "This place already has one: edit it", and "+ New" offers none there), and the nearest one shown applies; "different here" is Override here (a nearer one, its form starting from the one in effect); Disable here on one from above hides every one of the kind from above there and below (no fallback to one further up: the kind's "nothing", worded by `thingPage`'s `hiddenLine`), showing one again brings it back |
 | `appliesOnlyBelow` | `true` only when its things shape nothing but workspaces made below their place (session defaults: read when a session is made below): none lives where no workspaces are held (a leaf, a session), so `makes` offers none there (no "+ New" row, no Override here), and a make there, a workspace made with one there and a move there are refused (`appliesOnlyBelow`, "This only applies to workspaces made below it, and this place holds none."); one from above still shows there, read only, and can be disabled |
 | `input` | what a make hands over, checked on the server; never a secret |
@@ -638,6 +640,39 @@ nothing is edited in place. How: [data.md](data.md).
   documents); so does a `made` hook for any row not keyed by its thing (it is retried, also after its thing left a
   workspace that went since).
 
+**Rows of a session or a person go with it.** A thing's rows go in its kind's `deleted`, a workspace's in
+`workspaceGone` (§3). A plugin that keeps rows by a session or a person clears them itself, in a step it contributes to
+`SessionRemoved` (`/v1/server/sessions`) and `PersonsRemoved` (`/v1/server`): nothing else does, and they would stay in
+the store for good.
+
+```ts
+// notes/server.ts, beside its store: `forgetSession` and `forgetPersons` delete the rows of the one gone (`deleteWhere`)
+contribute(host, notesPlugin.id("forget"), (self) => {
+	const notes = self.get(NotesStore, {});
+	self.contribute(SessionRemoved, async (session, ctx) => void (await notes.forgetSession({ session }, ctx)));
+	self.contribute(PersonsRemoved, async (persons, ctx) => void (await notes.forgetPersons({ persons: [...persons] }, ctx)));
+});
+```
+
+- **Archiving is not removing.** No step runs for an archived session: it can come back, and its rows with it. Never
+  clear them on your own when a session is archived.
+- **Safe to repeat:** after a step that threw, the steps run again, yours too.
+- A step runs only while its plugin does: what goes while the plugin is off gets no call later.
+- A write under way as the session goes can land after the step and bring a row back: where that can happen, look after
+  the write whether the session is still there (`plugins/agent-to-agent/removed.ts`).
+- **Its test**, on a `testServer` with `thingsStore`: rows for two sessions; archive one and bring it back, all rows are
+  there; `removeWorkspace` it, wait until its rows are gone, the other's stay
+  (`plugins/vcs/test/vcs-object.test.ts`, "stay with an archived session and go with one deleted for good"). A person: the
+  same with `AllPeople`'s `removePerson`, as the owner.
+
+**What a plugin keeps outside the stores per workspace or session** (a folder, a browser profile, a process) goes in its
+handler of workspace changes (`WorkspaceChanges`, `/v1/server`): every archive, restore and removal of workspaces, a
+session's and a project's subtree included, is queued for it in its commit and told after it, each workspace with its
+kind, in commit order, again until the handler answers. A change queued waits across restarts and while its plugin is
+off; one made while the plugin is off (or before it contributed its handler) is not queued: the plugin reads what it
+keeps at its start with `Things.archivedOf`. Recipe:
+"I want to clean up when a workspace goes away" ([recipes.md](recipes.md)); target-api §8, "Telling plugins".
+
 **Lists**
 - A list member is `listOf(Row)`, backed by a `self.list` value only. It runs only while followed (a hold naming it, a
   watch). A member beside it reads its own sources or is `whileFollowed(schema)`.
@@ -650,6 +685,10 @@ nothing is edited in place. How: [data.md](data.md).
 - Per-person rows (pins, marks) are filtered by the person.
 - No `self.job` in an admitted type: work for a person lives in a local store and asks again each run.
 - Never read a caller from a `ctx` that passed through another plugin's store: hooks get `by`.
+- A person's name to store or show comes from the call, `ctx.principal`, never from the principal an object's factory got:
+  one object serves all of a person's devices and lives on when they rename themselves, so its factory's name may be old.
+  Their id (`principal.person`) never changes, so the factory's is fine for it. In a person's object's routine, and in a
+  call that comes through another object's `self.get`, `ctx.principal` is that object's, so its name may be old too.
 
 **Store only placed paths.** A path a person, an agent or a program typed (`C:/Users/ANNA/work/`, an NFC name the disk
 keeps as NFD, a link) is not the machine's spelling, and two spellings of one folder compare as two. Place it on its
@@ -668,8 +707,8 @@ shared code, is read too). What else protects you: the brand (only `placedFolder
 pattern of every answer and stored location, and the rule above (no `FolderPath` in a request's schema), which no guard
 sees.
 
-**Reload:** what survives is in tables and documents; writables start over. Reload every facet you touch while in
-use (a list open, a worker running), in a test.
+**Reload** (what an apply does to a running facet; nobody reloads the page): what survives is in tables and documents;
+writables start over. In a test, reload every facet you touch while in use (a list open, a worker running).
 
 **An apply leaves nothing of the old code.** An apply replaces a plugin's facets while the page, the server and the
 workers run on; the old generation is collected once nothing reaches any of it, and one closure of it kept anywhere

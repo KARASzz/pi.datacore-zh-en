@@ -116,15 +116,15 @@ Every provider is optional. With no keys at all, keyless Firecrawl still answers
 
 MIT
 
-953
+1.1K
 
 downloads / month
 
-552
+213
 
 this week
 
-Kind:ExtensionVersion:1.1.25Published:2 wk. agoAuthor:alexandre_aiLicense:MITSize:83.4 KBDependencies:0 · 4 peer
+Kind:ExtensionVersion:1.1.25Published:3 wk. agoAuthor:alexandre_aiLicense:MITSize:83.4 KBDependencies:0 · 4 peer
 
 ## Links
 

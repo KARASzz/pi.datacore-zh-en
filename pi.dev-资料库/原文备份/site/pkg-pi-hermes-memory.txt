@@ -66,6 +66,13 @@ Ask the agent to remember something, start a new session and ask for it back. Re
 
 All commands and settings are in the command reference and configuration reference.
 
+## Pairs well with pi-shake
+
+This extension remembers things between sessions. pi-shake, from the same author, makes room within one: /shake replaces old tool output with short pointers and keeps your conversation. The model can read any original back.
+pi install npm:@chandra447/pi-shake
+
+Try the interactive demo. If you use omp, /shake is already built in.
+
 ## Reliability
 
 Background work uses Effect for deadlines, cancellation and cleanup. A memory write takes a cross-process lock, publishes atomically and reads the file back before reporting success. Startup integrity checks run in a worker, and live indexing never waits more than 25 ms for another writer. CI runs the full suite and an upgrade from the previous release on Linux and Windows.
@@ -87,15 +94,15 @@ Ported from the Hermes agent by Nous Research: its memory store, content scanner
 
 MIT · Changelog
 
-54.9K
+57.8K
 
 downloads / month
 
-14.8K
+14.6K
 
 this week
 
-Kind:ExtensionVersion:0.14.2Published:2 days agoAuthor:chandra447License:MITSize:1.1 MBDependencies:3 · 2 peer
+Kind:ExtensionVersion:0.14.3Published:3 hr. agoAuthor:chandra447License:MITSize:1.1 MBDependencies:3 · 2 peer
 
 ## Links
 

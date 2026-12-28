@@ -43,7 +43,7 @@ pi install npm:pi-lens
 
 Or from git: pi install git:github.com/apmantza/pi-lens.
 
-Requirements: Node.js >=22.19.0 and a pi host of 0.86.1 or newer. On pi 0.80–0.85, pi-lens gives no findings, because those hosts keep the prompt where the extension cannot write to it. Release QA baseline lists the certified hosts. See Troubleshooting for npm v12, Android, and skills-manifest notes.
+Requirements: Node.js >=22.19.0 and a pi host of 1.8.0 or newer. An older pi drops the findings pi-lens gives the agent at the end of a turn. There, pi-lens warns in interactive modes (tui and rpc) with a message naming the version it found, records pi-host-unsupported once per session, and gives print and json modes no warning. A host whose package manifest or version cannot be read records pi-host-version-unreadable once per session without naming a version. Release QA baseline lists the certified hosts. See Troubleshooting for npm v12, Android, and skills-manifest notes.
 
 Install it and start a session. The language servers and many linters start with no setup. Some tools need your project's config, and a few are opt-in. See What runs by default and Settings.
 
@@ -58,9 +58,7 @@ After an edit, the tool result carries any blocking findings, with the offending
  L4: 'randomInt' is declared but its value is never read.
  → const randomInt = Math.floor(result);
 
-[pi-lens automated check — not a user request] Address 🔴 blockers before continuing; ℹ️ advisories are informational only.
-
-ℹ️ Advisory — no action required this turn:
+[pi-lens automated check — not a user request] ℹ️ Advisory — no action required this turn:
 🟡 Fixable warnings introduced this turn: 1.
 Use lens_diagnostics with mode=delta to inspect these warnings.
 Files:
@@ -94,7 +92,7 @@ pi-lens runs tools in three tiers. The per-tool table lists every gate and where
 
 - Opt-in. trivy (trivy.enabled), SpotBugs (--lens-spotbugs), Helm render validation (helm.renderValidation.enabled), the commit guard (--lens-guard), and warnings as errors (--lens-warnings-as-errors) stay off until you enable them.
 
-Project-local binaries, such as node_modules/.bin/eslint or .venv/bin/ruff, run only when pi trusts the project.
+Project-local binaries, such as node_modules/.bin/eslint or .venv/bin/ruff, run only when pi trusts the project. The same holds for project-wide checks that can load your code, such as knip, jscpd, madge, vulture, govulncheck and trivy, and for tests at the end of a turn.
 
 ## Commands you'll use
 
@@ -1301,15 +1299,45 @@ Franz H.
 
 🐛|
 
-115.1K
+Ammar Jamil
+
+💻|
+
+@sqlmaster
+
+💻|
+
+Cole Boren 
+
+🐛|
+
+|
+
+Adam Langbert
+
+🐛 🤔|
+
+cai7199
+
+🤔|
+
+Artem Koton
+
+🐛|
+
+Ker Fern Tan
+
+🐛|
+
+118.2K
 
 downloads / month
 
-28.3K
+32.6K
 
 this week
 
-Kind:Extension, SkillVersion:4.7.0Published:4 days agoAuthor:apmantzaLicense:MITSize:27.5 MBDependencies:6 · 3 peer
+Kind:Extension, SkillVersion:4.9.0Published:2 days agoAuthor:apmantzaLicense:MITSize:28.9 MBDependencies:6 · 3 peer
 
 ## Links
 
